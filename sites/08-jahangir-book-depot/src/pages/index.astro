@@ -1,0 +1,191 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    title: 'اردو قاعدہ — جماعت اول',
+    author: 'جہانگیر بک ڈپو',
+    blurb: 'ابتدائی اردو حروف تہجی اور بنیادی مہارتوں کی تدریس کے لیے مستند نصابی کتاب۔',
+    badge: 'ضروری',
+    src: `${OL}/1130518-L.jpg`,
+  },
+  {
+    title: 'پاکستان کا جغرافیہ',
+    author: 'پروفیسر رشید احمد',
+    blurb: 'ہائی اسکول اور کالج کے طلبہ کے لیے جامع اور مصور جغرافیہ کی کتاب، نقشوں سمیت۔',
+    badge: 'کلاسک',
+    src: `${OL}/10355209-L.jpg`,
+  },
+  {
+    title: 'جامع اردو لغت',
+    author: 'ڈاکٹر فیروز الدین',
+    blurb: 'اردو زبان کی مستند اور جامع لغت — ہر طالب علم اور ادیب کے لیے ناگزیر۔',
+    badge: 'ضروری',
+    src: `${OL}/568646-L.jpg`,
+  },
+  {
+    title: 'عام علم کا انسائیکلوپیڈیا',
+    author: 'مدیر: شفیع احمد',
+    blurb: 'بچوں اور نوجوانوں کے لیے اردو میں جامع عام علم کا ذخیرہ — سائنس، تاریخ، جغرافیہ اور فنون۔',
+    badge: 'کلاسک',
+    src: `${OL}/2103028-L.jpg`,
+  },
+];
+---
+
+<SiteLayout
+  title="جہانگیر بک ڈپو — اردو بازار لاہور"
+  description="جہانگیر بک ڈپو — اردو بازار لاہور کا قدیم ترین اور معروف ترین کتب خانہ۔ درسی کتابیں، حوالہ جاتی کتب، اردو ادب، لغات، انسائیکلوپیڈیا اور سٹیشنری۔"
+  currentPage="home"
+>
+  <!-- ═══ HERO ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__frame">
+        <p class="hero__eyebrow">سنہ تاسیس: ۱۹۲۵ء — اردو بازار لاہور</p>
+        <h1 class="hero__title">جہانگیر بک ڈپو</h1>
+        <p class="hero__subtitle-urdu">Jahangir Book Depot</p>
+        <hr class="hero__divider" />
+        <p class="hero__desc">
+          سو سال سے زیادہ عرصے سے علم کی روشنی پھیلانے والا ادارہ — درسی کتابیں، حوالہ جاتی کتب،
+          اردو ادب، لغات اور سٹیشنری کا سب سے بڑا مرکز
+        </p>
+        <div class="hero__cta-group">
+          <a href={`${base}catalog/`} class="btn btn--primary">ہماری کتابیں دیکھیں</a>
+          <a href={`${base}about/`} class="btn btn--outline">ہمارے بارے میں</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS STRIP ═══════════════════════════ -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۰۰+</span>
+        <span class="stats-strip__label">سال کا تجربہ</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰۰۰+</span>
+        <span class="stats-strip__label">کتابیں اسٹاک میں</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۳۰+</span>
+        <span class="stats-strip__label">مضامین کا احاطہ</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">لاکھوں</span>
+        <span class="stats-strip__label">مطمئن گاہک</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURED BOOKS ════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">منتخب کتابیں</span>
+        <h2 class="section-heading__title">مقبول اور ضروری کتابیں</h2>
+        <p class="section-heading__desc">
+          ہمارے قارئین کی پسندیدہ اور طلبہ کی ضروری کتابیں
+        </p>
+      </div>
+      <div class="books-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge}
+            src={book.src}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-block-start:2.25rem;">
+        <a href={`${base}catalog/`} class="btn btn--red">تمام کتابیں دیکھیں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SUBJECTS ══════════════════════════════ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">مضامین</span>
+        <h2 class="section-heading__title">ہر مضمون کی کتابیں</h2>
+        <p class="section-heading__desc">
+          ابتدائی سے اعلیٰ تعلیم تک — تمام مضامین کی کتابیں یہاں دستیاب ہیں
+        </p>
+      </div>
+      <div class="subject-tags">
+        <span class="subject-tag">اردو زبان و ادب</span>
+        <span class="subject-tag">ریاضی</span>
+        <span class="subject-tag">سائنس</span>
+        <span class="subject-tag">انگریزی</span>
+        <span class="subject-tag">پاکستان اسٹڈیز</span>
+        <span class="subject-tag">اسلامیات</span>
+        <span class="subject-tag">جغرافیہ</span>
+        <span class="subject-tag">تاریخ</span>
+        <span class="subject-tag">معاشیات</span>
+        <span class="subject-tag">کیمیا</span>
+        <span class="subject-tag">حیاتیات</span>
+        <span class="subject-tag">طبیعیات</span>
+        <span class="subject-tag">کمپیوٹر سائنس</span>
+        <span class="subject-tag">لغات و قواعد</span>
+        <span class="subject-tag">انسائیکلوپیڈیا</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY JAHANGIR ══════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">کیوں جہانگیر بک ڈپو؟</span>
+        <h2 class="section-heading__title">ایک صدی کا اعتماد</h2>
+        <p class="section-heading__desc">
+          جہانگیر بک ڈپو صرف ایک کتاب کی دکان نہیں — یہ ایک تعلیمی ورثہ ہے
+        </p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.25rem;">
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">📚 وسیع ذخیرہ</div>
+          <div class="milestone-card__title">ہر مضمون، ہر جماعت</div>
+          <p class="milestone-card__desc">پرائمری سے یونیورسٹی تک — ہر جماعت اور ہر مضمون کی کتابیں ایک جگہ دستیاب۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">✅ مستند اشاعت</div>
+          <div class="milestone-card__title">معیار اور درستگی</div>
+          <p class="milestone-card__desc">ہمارے ادارے کی کتابیں نصاب کے عین مطابق، پیشہ ورانہ طور پر مدوّن اور اعلیٰ کوالٹی پرنٹنگ کے ساتھ۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">🖊️ سٹیشنری</div>
+          <div class="milestone-card__title">تعلیمی لوازمات</div>
+          <p class="milestone-card__desc">کتابوں کے علاوہ اعلیٰ معیار کی سٹیشنری، قلم، کاپیاں اور دیگر تعلیمی سامان بھی دستیاب۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">🏛️ صدی کا اعتماد</div>
+          <div class="milestone-card__title">نسلوں کا ساتھی</div>
+          <p class="milestone-card__desc">۱۹۲۵ سے آج تک — تین نسلوں نے اپنی تعلیم کا سفر جہانگیر بک ڈپو سے شروع کیا ہے۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROMO BANNER ══════════════════════════ -->
+  <div class="promo-banner">
+    <div class="container">
+      <h2 class="promo-banner__title">نئے تعلیمی سال کی تیاری</h2>
+      <p class="promo-banner__desc">
+        ہر سال کے آغاز میں جماعت وار نصابی کتابوں کا مکمل سیٹ جہانگیر بک ڈپو سے حاصل کریں — ایک ہی جگہ، بہترین قیمت پر
+      </p>
+      <a href={`${base}contact/`} class="btn btn--red">
+        ابھی رابطہ کریں
+      </a>
+    </div>
+  </div>
+</SiteLayout>

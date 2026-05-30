@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اردو بازار لاہور — ناشرین کی ویب سائٹس</title>
+  <meta name="description" content="لاہور کے اردو بازار کے دس معروف ناشرین کی ویب سائٹس — ایک جگہ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Gulzar&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #c8a96e;
+      --maroon:  #6b1f2a;
+      --dark:    #1a1008;
+      --cream:   #faf7f2;
+      --text:    #2c1a0e;
+      --muted:   #6b5040;
+      --border:  #d4b896;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: var(--cream);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      line-height: 2;
+      font-size: 1.125rem;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    .site-header {
+      background: linear-gradient(135deg, #3d0f18 0%, #6b1f2a 50%, #3d0f18 100%);
+      color: var(--cream);
+      padding: 4rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200, 169, 110, 0.04) 40px,
+        rgba(200, 169, 110, 0.04) 80px
+      );
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .header-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.3rem 1.25rem;
+      font-size: 0.875rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .header-title {
+      font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--cream);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+
+    .header-subtitle {
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .header-divider {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+      opacity: 0.6;
+    }
+
+    .header-desc {
+      color: rgba(245, 230, 200, 0.75);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* ── Wave divider ────────────────────────────────────────── */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 60px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+      margin-top: -1px;
+    }
+
+    /* ── Main ────────────────────────────────────────────────── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .section-heading {
+      font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--maroon);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-heading::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.75rem auto 2.5rem;
+    }
+
+    /* ── Publishers Grid ─────────────────────────────────────── */
+    .publishers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 4rem;
+    }
+
+    /* ── Publisher Card ──────────────────────────────────────── */
+    .pub-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(107, 31, 42, 0.12);
+    }
+
+    .pub-card__header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-card__number {
+      font-family: 'Gulzar', serif;
+      font-size: 1.75rem;
+      line-height: 1;
+      min-width: 2.5rem;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .pub-card__names { flex: 1; }
+
+    .pub-card__urdu {
+      font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+      font-size: 1.25rem;
+      color: var(--maroon);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .pub-card__english {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .pub-card__body {
+      padding: 1rem 1.5rem;
+    }
+
+    .pub-card__theme-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-inline-end: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .pub-card__specialty {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .pub-card__theme-label {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .pub-card__footer {
+      padding: 0.75rem 1.5rem 1.25rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pub-card__link {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 3px;
+      font-size: 0.875rem;
+      font-family: 'Noto Nastaliq Urdu', serif;
+      transition: all 0.15s ease;
+    }
+
+    .pub-card__link--primary {
+      background: var(--maroon);
+      color: var(--cream) !important;
+    }
+    .pub-card__link--primary:hover {
+      background: #4d1520;
+    }
+
+    .pub-card__link--secondary {
+      border: 1px solid var(--maroon);
+      color: var(--maroon) !important;
+    }
+    .pub-card__link--secondary:hover {
+      background: var(--maroon);
+      color: var(--cream) !important;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--maroon);
+      color: var(--cream);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 3px solid var(--gold);
+    }
+    .site-footer p { font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .site-footer a { color: var(--gold); }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .publishers-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Info box ────────────────────────────────────────────── */
+    .info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 3rem;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--maroon); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-badge">لاہور — اردو بازار</span>
+      <h1 class="header-title">اردو بازار کے ناشرین</h1>
+      <p class="header-subtitle">دس معروف اشاعتی اداروں کی ویب سائٹس</p>
+      <div class="header-divider"></div>
+      <p class="header-desc">
+        لاہور کا اردو بازار صدیوں سے اردو ادب و علم کا مرکز رہا ہے۔
+        یہاں پیش ہیں دس ممتاز ناشرین کی ویب سائٹس — ہر ایک کی اپنی پہچان، اپنا رنگ۔
+      </p>
+    </div>
+  </header>
+  <div class="wave"></div>
+
+  <!-- ── Main ────────────────────────────────────────────── -->
+  <main>
+
+    <h2 class="section-heading">ناشرین کی فہرست</h2>
+
+    <div class="info-box">
+      <strong>نوٹ:</strong> تمام ویب سائٹس مثالی (demo) نمونے ہیں۔
+      کتابوں کی تصاویر اور رابطہ کی معلومات ابھی شامل نہیں کی گئیں —
+      اصل ناشر کو سائٹ دینے سے پہلے یہ معلومات شامل کریں۔
+    </div>
+
+    <div class="publishers-grid">
+
+      <!-- 01 Sang-e-Meel -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۱</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">سنگِ میل پبلیکیشنز</span>
+            <span class="pub-card__english">Sang-e-Meel Publications</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">ادب، تاریخ، کلاسیکی اردو کتابیں</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#6b1f2a;"></span>
+            ورثائی تھیم — گہرا مارون + سونہری
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="01-sang-e-meel/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="01-sang-e-meel/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 02 Ferozsons -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۲</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">فیروز سنز</span>
+            <span class="pub-card__english">Ferozsons</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">لغات، درسی کتابیں، بچوں کا ادب</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#1a2f5e;"></span>
+            علمی تھیم — نیوی + سفید
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="02-ferozsons/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="02-ferozsons/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 03 Maktaba-e-Daniyal -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۳</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">مکتبۂ دانیال</span>
+            <span class="pub-card__english">Maktaba-e-Daniyal</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">ترقی پسند ادب — فیض، منٹو، اصمت</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#8b7355;"></span>
+            ادبی مینیمل — کریم + چارکول
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="03-maktaba-e-daniyal/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="03-maktaba-e-daniyal/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 04 Book Corner -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۴</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">بک کارنر</span>
+            <span class="pub-card__english">Book Corner</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">جدید بیسٹ سیلر، سوانح، خود نوشت</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#0d7c7c;"></span>
+            جدید تھیم — فیروزی + کارڈ لے آؤٹ
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="04-book-corner/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="04-book-corner/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 05 Ilm-o-Irfan -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۵</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">علم و عرفان پبلشرز</span>
+            <span class="pub-card__english">Ilm-o-Irfan Publishers</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">دینی کتابیں، تفسیر، حدیث، اسلامی تاریخ</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#1a5c2e;"></span>
+            روحانی تھیم — زمرد سبز + ہندسی نقش
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="05-ilm-o-irfan/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="05-ilm-o-irfan/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 06 Al-Faisal -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۶</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">الفیصل ناشران</span>
+            <span class="pub-card__english">Al-Faisal Nashran</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">اسلامی تعلیمی کتابیں، نصابی مواد</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#5c3d1e;"></span>
+            گرم تھیم — بیج + بھورا + خطاطی
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="06-al-faisal-nashran/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="06-al-faisal-nashran/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 07 Fiction House -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۷</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">فکشن ہاؤس</span>
+            <span class="pub-card__english">Fiction House</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">عوامی ناول، سسپنس، رومانس، ترجمے</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#1a1a1a; border: 1px solid #f5c518;"></span>
+            جرات مند تھیم — سیاہ + زرد، میگزین انداز
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="07-fiction-house/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="07-fiction-house/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 08 Jahangir Book Depot -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۸</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">جہانگیر بک ڈپو</span>
+            <span class="pub-card__english">Jahangir Book Depot</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">عمومی کتابیں، درسی، ریفرنس، لوازمات</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#8b1c1c;"></span>
+            کلاسک بازار تھیم — گہرا لال + کریم
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="08-jahangir-book-depot/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="08-jahangir-book-depot/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 09 Takhleeqat -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۹</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">تخلیقات</span>
+            <span class="pub-card__english">Takhleeqat</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">عصری شاعری، جدید اردو نثر، نئے قلمکار</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:linear-gradient(135deg,#6b21a8,#ec4899); background-color:#6b21a8;"></span>
+            فنکارانہ تھیم — جامنی سے گلابی گریڈینٹ
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="09-takhleeqat/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="09-takhleeqat/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+      <!-- 10 Mavra Publishers -->
+      <article class="pub-card">
+        <div class="pub-card__header">
+          <span class="pub-card__number">۱۰</span>
+          <div class="pub-card__names">
+            <span class="pub-card__urdu">ماورا پبلشرز</span>
+            <span class="pub-card__english">Mavra Publishers</span>
+          </div>
+        </div>
+        <div class="pub-card__body">
+          <p class="pub-card__specialty">خواتین قلمکار، شاعری، معیاری اردو فکشن</p>
+          <p class="pub-card__theme-label">
+            <span class="pub-card__theme-dot" style="background:#9d4e6b;"></span>
+            ادارتی تھیم — ہلکا گلاب + عاجی رنگ
+          </p>
+        </div>
+        <div class="pub-card__footer">
+          <a href="10-mavra-publishers/" class="pub-card__link pub-card__link--primary">ویب سائٹ دیکھیں</a>
+          <a href="10-mavra-publishers/catalog/" class="pub-card__link pub-card__link--secondary">کتابیں</a>
+        </div>
+      </article>
+
+    </div><!-- /.publishers-grid -->
+
+    <!-- ── Tech note ──────────────────────────────────────── -->
+    <div class="info-box">
+      <strong>تکنیکی تفصیل:</strong>
+      تمام سائٹس <strong>Astro + Tailwind CSS</strong> سے بنائی گئی ہیں۔
+      مکمل RTL (<code>dir="rtl"</code>)، اردو خط نستعلیق، اور GitHub Pages پر تعینات کی جا سکتی ہیں۔
+      سورس کوڈ: <code>sites/NN-name/</code> فولڈر میں۔
+    </div>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>اردو بازار، لاہور — اشاعتی ادارے</p>
+    <p style="color:var(--gold); font-size:0.8rem; margin-top:0.5rem;">
+      Astro + Tailwind CSS — Static Sites — GitHub Pages
+    </p>
+  </footer>
+
+</body>
+</html>

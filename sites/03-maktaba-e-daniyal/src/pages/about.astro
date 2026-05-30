@@ -1,0 +1,153 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  { year: '۱۹۷۱ء', event: 'مکتبۂ دانیال کی بنیاد لاہور کے اردو بازار میں رکھی گئی' },
+  { year: '۱۹۷۵ء', event: 'فیض احمد فیض کی «دستِ صبا» کا نیا ایڈیشن شائع ہوا' },
+  { year: '۱۹۸۰ء', event: 'منٹو کے افسانوں کا مجموعہ — ریکارڈ فروخت' },
+  { year: '۱۹۸۷ء', event: 'عصمت چغتائی کی تخلیقات کا کلیات کی صورت اشاعت' },
+  { year: '۱۹۹۲ء', event: 'احمد فراز کی شاعری کا منتخب مجموعہ — ادبی انعام' },
+  { year: '۲۰۰۰ء', event: 'پروین شاکر کا کلیات «خوشبو سے آگے» شائع ہوا' },
+  { year: '۲۰۱۰ء', event: 'انتظار حسین کی ناول «بستی» کا نیا ایڈیشن — قومی انعام' },
+  { year: '۲۰۱۵ء', event: 'قرۃ العین حیدر کی تخلیقات کا کلیات — ہزار سے زائد صفحات' },
+  { year: '۲۰۲۰ء', event: 'ڈیجیٹل کیٹالاگ کا آغاز — ۱۵۰۰ عنوانات آن لائن' },
+  { year: '۲۰۲۴ء', event: 'نئی ویب سائٹ — ترقی پسند ادب کی نئی آواز' },
+];
+---
+
+<SiteLayout title="ہمارے بارے میں" currentPage="about"
+  description="مکتبۂ دانیال کی تاریخ، مشن اور ترقی پسند ادبی خدمات">
+
+  <!-- ── Page Header ──────────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہمارے بارے میں</h1>
+    <p>ترقی پسند اردو ادب کی خدمت میں — ۱۹۷۱ء سے اب تک</p>
+  </div>
+
+  <!-- ── Main Content ─────────────────────────────────────── -->
+  <div class="about-content">
+
+    <!-- Founder image slot -->
+    <div style="text-align:center; margin-bottom:3rem;">
+      <img
+        src={`${base}images/team/founder.jpg`}
+        alt="بانیٔ ادارہ"
+        onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+        class="founder-img-slot"
+        width="180"
+        height="180"
+        loading="lazy"
+      />
+      <p style="color:var(--color-text-muted); font-size:0.875rem; margin-top:0.5rem;">
+        بانیٔ مکتبۂ دانیال — ۱۹۷۱ء
+      </p>
+    </div>
+
+    <h2>ہماری کہانی</h2>
+    <p>
+      مکتبۂ دانیال کا آغاز ۱۹۷۱ء میں لاہور کے تاریخی اردو بازار میں ہوا۔ ایک
+      ایسے وقت میں جب پاکستانی سماج سیاسی اور سماجی تبدیلیوں کے دوراہے پر کھڑا
+      تھا، ادارے کے بانی نے ترقی پسند ادب کو عام قاری تک پہنچانے کا عزم کیا۔
+    </p>
+    <p>
+      فیض احمد فیض کی شاعری، سعادت حسن منٹو کے افسانے، عصمت چغتائی کی جرأت مند
+      تحریریں، احمد فراز کی رومانوی شاعری، پروین شاکر کا حسین کلام اور انتظار
+      حسین کی نثری تخلیقات — یہ سب ہمارے ذخیرے کا قیمتی حصہ ہیں۔
+    </p>
+
+    <h2>ہمارا مشن</h2>
+    <p>
+      ہم ایمان رکھتے ہیں کہ ادب معاشرے کی تبدیلی کا ذریعہ ہے۔ ترقی پسند
+      اردو ادب وہ روشنی ہے جو جہالت کے اندھیروں کو چھانٹتی ہے۔ ہمارا مقصد
+      اس روشنی کو زیادہ سے زیادہ قارئین تک پہنچانا ہے۔
+    </p>
+    <p>
+      ہم نہ صرف قدیم کلاسک کو نئی نسل تک منتقل کرتے ہیں بلکہ نئے ترقی پسند
+      لکھنے والوں کی حوصلہ افزائی بھی کرتے ہیں تاکہ اردو ادب کی یہ روایت
+      جاری و ساری رہے۔
+    </p>
+
+    <h2>ہماری خصوصیت</h2>
+    <p>
+      مکتبۂ دانیال کی خصوصیت یہ ہے کہ ہم نے ہمیشہ ادبی معیار کو تجارتی مفاد
+      پر ترجیح دی ہے۔ ہمارے ذخیرے میں شاعری، افسانہ، ناول، مضامین اور ادبی
+      تنقید شامل ہے۔ ہر کتاب کو احتیاط اور محبت سے شائع کیا جاتا ہے۔
+    </p>
+
+    <!-- Literary quote -->
+    <div style="
+      border-inline-end: 3px solid var(--color-secondary);
+      padding: 1rem 1.5rem;
+      margin: 2.5rem 0;
+      background: var(--color-accent);
+    ">
+      <p style="font-family:var(--font-display); font-size:1.15rem; color:var(--color-primary); margin:0; line-height:1.8;">
+        «ہم نے ستاروں کا سوداگر کیا، ہم نے خوابوں کا ناشر کیا»
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <h2>ہمارا سفر</h2>
+    <div class="timeline">
+      {milestones.map(m => (
+        <div class="timeline__item">
+          <div class="timeline__year">{m.year}</div>
+          <div class="timeline__event">{m.event}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Team note -->
+    <h2>ہماری ٹیم</h2>
+    <p>
+      ہماری ٹیم میں ادب کے شوقین افراد شامل ہیں — مدیر، مسوّدہ خوان، مصور
+      اور پرنٹنگ ماہرین — جو سب مل کر ہر کتاب کو بہترین صورت میں پیش کرنے کی
+      کوشش کرتے ہیں۔
+    </p>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:1.5rem;
+      margin:2rem 0;
+    ">
+      {[
+        { role: 'چیف ایڈیٹر', name: 'دانیال احمد' },
+        { role: 'ادبی مشیر', name: 'سیدہ فرخندہ' },
+        { role: 'فنی ڈائریکٹر', name: 'رضا علی' },
+        { role: 'مدیر اشاعت', name: 'نیلوفر بیگم' },
+      ].map(member => (
+        <div style="
+          border:1px solid var(--color-border);
+          padding:1.25rem;
+          text-align:center;
+          background:var(--color-bg);
+        ">
+          <div style="
+            width:70px; height:70px;
+            border-radius:50%;
+            background:var(--color-accent);
+            border:1px solid var(--color-border);
+            margin:0 auto 0.75rem;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.5rem; color:var(--color-secondary);
+          ">👤</div>
+          <div style="font-family:var(--font-display); font-size:1rem; color:var(--color-primary);">{member.name}</div>
+          <div style="font-size:0.8rem; color:var(--color-text-muted); margin-top:0.2rem;">{member.role}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:3.5rem; padding-top:2rem; border-top:1px solid var(--color-border);">
+      <p style="color:var(--color-text-muted); margin-bottom:1.5rem;">
+        ہماری کتابوں کا مجموعہ دیکھنے کے لیے
+      </p>
+      <a href={`${base}catalog/`} class="btn-primary">ہماری کتابیں دیکھیں</a>
+    </div>
+
+  </div>
+
+</SiteLayout>

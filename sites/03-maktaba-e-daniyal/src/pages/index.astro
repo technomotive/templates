@@ -1,0 +1,162 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    src: `${OL}/598295-L.jpg`,
+    title: 'نقشِ فریادی',
+    author: 'فیض احمد فیض',
+    blurb: 'فیض کی انقلابی شاعری کا پہلا مجموعہ — محبت اور مزاحمت',
+    badge: 'کلاسک',
+  },
+  {
+    src: `${OL}/4788413-L.jpg`,
+    title: 'ٹوبہ ٹیک سنگھ',
+    author: 'سعادت حسن منٹو',
+    blurb: 'تقسیم کا المناک بیان — اردو افسانے کا شاہکار',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/8834922-L.jpg`,
+    title: 'لحاف',
+    author: 'عصمت چغتائی',
+    blurb: 'جرأت مند اردو افسانہ — سماجی حقیقت نگاری کا نمونہ',
+    badge: 'کلاسک',
+  },
+  {
+    src: `${OL}/12527882-L.jpg`,
+    title: 'شبِ خون',
+    author: 'احمد فراز',
+    blurb: 'احمد فراز کی رومانوی و انقلابی شاعری کا مجموعہ',
+    badge: 'نئی',
+  },
+];
+---
+
+<SiteLayout title="صفحہ اول" currentPage="home"
+  description="مکتبۂ دانیال — ترقی پسند اردو ادب کے ناشر، فیض، منٹو، عصمت، فراز">
+
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__inner">
+
+      <span class="hero__tag">لاہور — اردو بازار — قائم ۱۹۷۱ء</span>
+
+      <blockquote class="hero__quote">
+        بول کہ لب آزاد ہیں تیرے<br />
+        بول زباں اب تک تیری ہے
+      </blockquote>
+
+      <p class="hero__attribution">— فیض احمد فیض</p>
+
+      <a href={`${base}catalog/`} class="hero__cta">ہماری کتابیں دیکھیں</a>
+    </div>
+  </section>
+
+  <hr class="thin-rule" />
+
+  <!-- ── Featured Books ──────────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">منتخب کتابیں</h2>
+      <p class="section__subheading">ترقی پسند اردو ادب کا بہترین انتخاب</p>
+
+      <div class="book-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            src={book.src}
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge || undefined}
+          />
+        ))}
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <a href={`${base}catalog/`} class="btn-outline">پوری فہرست دیکھیں</a>
+      </div>
+    </section>
+  </div>
+
+  <hr class="thin-rule" />
+
+  <!-- ── About Teaser ────────────────────────────────────── -->
+  <section class="section">
+    <div class="about-teaser">
+      <div class="about-teaser__text">
+        <h2>مکتبۂ دانیال</h2>
+        <p>
+          ۱۹۷۱ء میں قائم مکتبۂ دانیال اردو کے ترقی پسند ادب کی اشاعت میں
+          نصف صدی سے زائد عرصے سے پیش پیش ہے۔ فیض احمد فیض، سعادت حسن منٹو،
+          عصمت چغتائی، احمد فراز، پروین شاکر اور انتظار حسین جیسے ادیبوں
+          کی تخلیقات کو ہم نے قارئین تک پہنچایا ہے۔
+        </p>
+        <p>
+          ہمارا یقین ہے کہ ادب معاشرے کا آئینہ ہے اور ترقی پسند سوچ ہی
+          انسانی ترقی کی ضامن ہے۔ ہم معیاری کتابیں شائع کر کے اس مشن میں
+          حصہ ڈالتے ہیں۔
+        </p>
+        <a href={`${base}about/`} class="about-teaser__link">ہمارے بارے میں پڑھیں</a>
+      </div>
+
+      <div class="about-teaser__ornament" aria-hidden="true">
+        <!-- Minimal literary ornament -->
+        <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="180" height="180" stroke="#8b7355" stroke-width="1" opacity="0.3"/>
+          <rect x="25" y="25" width="150" height="150" stroke="#8b7355" stroke-width="0.5" opacity="0.2"/>
+          <line x1="100" y1="10" x2="100" y2="190" stroke="#8b7355" stroke-width="0.5" opacity="0.15"/>
+          <line x1="10" y1="100" x2="190" y2="100" stroke="#8b7355" stroke-width="0.5" opacity="0.15"/>
+          <circle cx="100" cy="100" r="35" stroke="#8b7355" stroke-width="1" opacity="0.3" fill="none"/>
+          <circle cx="100" cy="100" r="6" fill="#8b7355" opacity="0.4"/>
+          <!-- Corner marks -->
+          <path d="M10 10 L30 10 M10 10 L10 30" stroke="#8b7355" stroke-width="1.5" opacity="0.5"/>
+          <path d="M190 10 L170 10 M190 10 L190 30" stroke="#8b7355" stroke-width="1.5" opacity="0.5"/>
+          <path d="M10 190 L30 190 M10 190 L10 170" stroke="#8b7355" stroke-width="1.5" opacity="0.5"/>
+          <path d="M190 190 L170 190 M190 190 L190 170" stroke="#8b7355" stroke-width="1.5" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <hr class="thin-rule" />
+
+  <!-- ── Stats Strip ─────────────────────────────────────── -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div>
+        <div class="stats-strip__number">۵۰+</div>
+        <div class="stats-strip__label">سال کا تجربہ</div>
+      </div>
+      <div>
+        <div class="stats-strip__number">۱۵۰۰+</div>
+        <div class="stats-strip__label">کتابوں کا ذخیرہ</div>
+      </div>
+      <div>
+        <div class="stats-strip__number">۸۰+</div>
+        <div class="stats-strip__label">ممتاز مصنفین</div>
+      </div>
+      <div>
+        <div class="stats-strip__number">۵+</div>
+        <div class="stats-strip__label">ادبی انعامات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Literary Mission ───────────────────────────────── -->
+  <section class="section" style="max-width:700px; text-align:center;">
+    <hr class="divider" />
+    <p style="font-family:var(--font-display); font-size:1.2rem; color:var(--color-text-muted); line-height:2;">
+      «ادب وہ آئینہ ہے جس میں سماج اپنی اصل صورت دیکھتا ہے»
+    </p>
+    <hr class="divider" />
+    <div style="margin-top:2rem;">
+      <a href={`${base}contact/`} class="btn-outline">ہم سے رابطہ کریں</a>
+    </div>
+  </section>
+
+</SiteLayout>

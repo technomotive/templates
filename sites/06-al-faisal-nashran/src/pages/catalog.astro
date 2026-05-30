@@ -1,0 +1,181 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const educationalBooks = [
+  {
+    src: `${OL}/2103028-L.jpg`,
+    title: 'اسلامیات — جماعت ہشتم',
+    author: 'الفیصل ناشران — مصنفین بورڈ',
+    blurb: 'پنجاب کریکولم کے مطابق آٹھویں جماعت کے لیے اسلامیات کی مستند نصابی کتاب',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/13164927-L.jpg`,
+    title: 'اردو قواعد — ثانوی درجہ',
+    author: 'ڈاکٹر فرحت احمد — الفیصل ناشران',
+    blurb: 'میٹرک اور انٹر کے لیے جامع اردو گرامر اور قواعد کی رہنما کتاب',
+    badge: 'نصابی',
+  },
+  {
+    src: `${OL}/1130518-L.jpg`,
+    title: 'اسلامیات — میٹرک',
+    author: 'پروفیسر سیف اللہ خان — الفیصل',
+    blurb: 'دسویں جماعت کے امتحان کے مطابق تیار — سوال و جواب سمیت',
+    badge: 'امتحانی',
+  },
+  {
+    src: `${OL}/10355209-L.jpg`,
+    title: 'اردو قواعد — ابتدائی',
+    author: 'الفیصل ناشران — ماہرین اردو',
+    blurb: 'پانچویں سے ساتویں جماعت کے طلبہ کے لیے اردو گرامر کا آسان تعارف',
+    badge: 'ابتدائی',
+  },
+  {
+    src: `${OL}/15182568-L.jpg`,
+    title: 'معاشرتی علوم — جماعت ششم',
+    author: 'الفیصل ناشران — نصابی ٹیم',
+    blurb: 'چھٹی جماعت کے لیے معاشرتی علوم — پاکستان، اسلام اور دنیا کا تعارف',
+    badge: 'نئی اشاعت',
+  },
+  {
+    src: `${OL}/117973-L.jpg`,
+    title: 'ٹیچرز گائیڈ — اسلامیات',
+    author: 'الفیصل ناشران — ماہرین تعلیم',
+    blurb: 'اسلامیات کے اساتذہ کے لیے خصوصی رہنما — سبق کے منصوبے اور تدریسی مواد',
+    badge: 'اساتذہ',
+  },
+];
+
+const islamicBooks = [
+  {
+    src: `${OL}/10767091-L.jpg`,
+    title: 'سیرت النبی ﷺ — طلبہ کے لیے',
+    author: 'مولانا ظفر الدین — الفیصل ناشران',
+    blurb: 'اسکول و کالج طلبہ کے لیے آسان زبان میں سیرتِ نبوی کا جامع بیان',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/12009459-L.jpg`,
+    title: 'عربی قاعدہ — ابتدائی',
+    author: 'الفیصل ناشران — ماہرین عربی',
+    blurb: 'مدرسہ اور اسکول کے ابتدائی طلبہ کے لیے عربی سیکھنے کا آسان طریقہ',
+    badge: 'نئی اشاعت',
+  },
+  {
+    src: `${OL}/8834922-L.jpg`,
+    title: 'عربی صرف و نحو — مدرسہ',
+    author: 'مفتی عبدالکریم — الفیصل ناشران',
+    blurb: 'مدرسہ نصاب کے مطابق عربی صرف و نحو کی مکمل تعلیم — مثالوں کے ساتھ',
+    badge: 'مدرسہ نصاب',
+  },
+  {
+    src: `${OL}/568646-L.jpg`,
+    title: 'اخلاقیات — جماعت ہفتم',
+    author: 'الفیصل ناشران — اخلاقی تعلیم بورڈ',
+    blurb: 'ساتویں جماعت کے طلبہ کے لیے اسلامی اخلاق اور شہری تربیت کی کتاب',
+    badge: 'اخلاقی تعلیم',
+  },
+  {
+    src: `${OL}/6388067-L.jpg`,
+    title: 'قرآن فہمی — ابتدائی',
+    author: 'قاری محمد یوسف — الفیصل ناشران',
+    blurb: 'ابتدائی طلبہ کے لیے قرآن کریم کی سورتوں کا آسان اردو ترجمہ و تشریح',
+    badge: 'دینی',
+  },
+  {
+    src: `${OL}/4788413-L.jpg`,
+    title: 'اسلامی تاریخ — طلبہ کے لیے',
+    author: 'پروفیسر نسیم احمد — الفیصل',
+    blurb: 'خلافتِ راشدہ سے عثمانی سلطنت تک — اسکول طلبہ کے لیے آسان اسلامی تاریخ',
+    badge: 'تاریخ',
+  },
+];
+
+const allBooks = [...educationalBooks, ...islamicBooks];
+---
+
+<SiteLayout
+  title="ہماری کتابیں"
+  currentPage="catalog"
+  description="الفیصل ناشران کی مکمل کتب فہرست — اسلامیات، اردو قواعد، عربی تعلیم، سیرت النبی ﷺ، مدرسہ نصاب اور اسکول کتابیں"
+>
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہماری کتابیں</h1>
+    <p>تعلیمی و اسلامی کتابوں کی مستند اشاعتیں — ہر سطح کے طلبہ کے لیے</p>
+  </div>
+
+  <!-- ── Catalog Section ────────────────────────────── -->
+  <section class="section">
+
+    <div class="catalog-header-bar">
+      <h2 style="font-size:1.25rem; margin:0; color:var(--color-primary);">مکمل کتب فہرست</h2>
+      <span class="catalog-count">کل کتابیں: ۱۲</span>
+    </div>
+
+    <!-- Category filter badges -->
+    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:2rem;">
+      <span class="category-badge">تمام کتابیں</span>
+      <span class="category-badge">اسلامیات نصاب</span>
+      <span class="category-badge">اردو قواعد</span>
+      <span class="category-badge">عربی تعلیم</span>
+      <span class="category-badge">سیرت النبی ﷺ</span>
+      <span class="category-badge">مدرسہ نصاب</span>
+      <span class="category-badge">اخلاقیات</span>
+      <span class="category-badge">قرآن فہمی</span>
+    </div>
+
+    <!-- Educational Books -->
+    <h3 class="category-section-heading">📘 تعلیمی کتابیں</h3>
+    <div class="book-grid">
+      {educationalBooks.map(book => (
+        <BookCard
+          src={book.src}
+          title={book.title}
+          author={book.author}
+          blurb={book.blurb}
+          badge={book.badge || undefined}
+        />
+      ))}
+    </div>
+
+    <!-- Islamic Books -->
+    <h3 class="category-section-heading">🕌 دینی کتابیں</h3>
+    <div class="book-grid">
+      {islamicBooks.map(book => (
+        <BookCard
+          src={book.src}
+          title={book.title}
+          author={book.author}
+          blurb={book.blurb}
+          badge={book.badge || undefined}
+        />
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--color-border);">
+      <p style="color:var(--color-text-muted); margin-bottom:1rem;">
+        مزید عنوانات یا بلک آرڈر کے لیے ہم سے رابطہ کریں
+      </p>
+      <a href={`${base}contact/`} class="btn-primary">آرڈر کریں یا پوچھ گچھ کریں</a>
+    </div>
+
+  </section>
+
+  <!-- ── Quranic Quote Banner ────────────────────────── -->
+  <div style="background:var(--color-accent); padding:2.5rem 1.5rem;">
+    <div class="arabic-quote" style="max-width:700px; margin:0 auto;">
+      <p class="arabic-quote__text">
+        مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ
+      </p>
+      <p class="arabic-quote__ref">صحیح مسلم — حدیث نمبر ۲۶۹۹</p>
+    </div>
+  </div>
+
+</SiteLayout>

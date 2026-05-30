@@ -1,0 +1,81 @@
+name: Build & Deploy — Urdu Bazar Sites
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:   # Allow manual trigger from GitHub Actions UI
+
+permissions:
+  contents: write      # Needed to push to gh-pages branch
+
+jobs:
+  build-and-deploy:
+    name: Build all 10 sites and deploy to GitHub Pages
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout ────────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Setup Node ──────────────────────────────────────────────────────
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # ── 3. Install dependencies (all workspaces) ───────────────────────────
+      - name: Install dependencies
+        run: npm ci
+
+      # ── 4. Build each site ─────────────────────────────────────────────────
+      #    Each site outputs to dist/NN-name/ via its astro.config.mjs outDir
+      - name: Build Site 01 — Sang-e-Meel
+        run: npm run build -w sites/01-sang-e-meel
+
+      - name: Build Site 02 — Ferozsons
+        run: npm run build -w sites/02-ferozsons
+
+      - name: Build Site 03 — Maktaba-e-Daniyal
+        run: npm run build -w sites/03-maktaba-e-daniyal
+
+      - name: Build Site 04 — Book Corner
+        run: npm run build -w sites/04-book-corner
+
+      - name: Build Site 05 — Ilm-o-Irfan
+        run: npm run build -w sites/05-ilm-o-irfan
+
+      - name: Build Site 06 — Al-Faisal Nashran
+        run: npm run build -w sites/06-al-faisal-nashran
+
+      - name: Build Site 07 — Fiction House
+        run: npm run build -w sites/07-fiction-house
+
+      - name: Build Site 08 — Jahangir Book Depot
+        run: npm run build -w sites/08-jahangir-book-depot
+
+      - name: Build Site 09 — Takhleeqat
+        run: npm run build -w sites/09-takhleeqat
+
+      - name: Build Site 10 — Mavra Publishers
+        run: npm run build -w sites/10-mavra-publishers
+
+      # ── 5. Copy root landing page ──────────────────────────────────────────
+      - name: Copy root landing page
+        run: cp public-root/index.html dist/index.html
+
+      # ── 6. Add .nojekyll so GitHub Pages serves _astro/ folder correctly ──
+      - name: Add .nojekyll
+        run: touch dist/.nojekyll
+
+      # ── 7. Deploy to gh-pages branch ──────────────────────────────────────
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "deploy: update all sites [${{ github.sha }}]"
+          force_orphan: false    # Keep history on gh-pages branch

@@ -1,0 +1,26 @@
+{
+  "name": "urdu-bazar-sites",
+  "version": "1.0.0",
+  "private": true,
+  "description": "10 static Urdu publisher websites for Urdu Bazar, Lahore",
+  "workspaces": [
+    "sites/*"
+  ],
+  "scripts": {
+    "build:all": "npm run build -w sites/01-sang-e-meel -w sites/02-ferozsons -w sites/03-maktaba-e-daniyal -w sites/04-book-corner -w sites/05-ilm-o-irfan -w sites/06-al-faisal-nashran -w sites/07-fiction-house -w sites/08-jahangir-book-depot -w sites/09-takhleeqat -w sites/10-mavra-publishers",
+    "dev:01": "npm run dev -w sites/01-sang-e-meel",
+    "dev:02": "npm run dev -w sites/02-ferozsons",
+    "dev:03": "npm run dev -w sites/03-maktaba-e-daniyal",
+    "dev:04": "npm run dev -w sites/04-book-corner",
+    "dev:05": "npm run dev -w sites/05-ilm-o-irfan",
+    "dev:06": "npm run dev -w sites/06-al-faisal-nashran",
+    "dev:07": "npm run dev -w sites/07-fiction-house",
+    "dev:08": "npm run dev -w sites/08-jahangir-book-depot",
+    "dev:09": "npm run dev -w sites/09-takhleeqat",
+    "dev:10": "npm run dev -w sites/10-mavra-publishers"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

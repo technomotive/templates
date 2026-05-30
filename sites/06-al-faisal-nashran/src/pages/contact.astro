@@ -1,0 +1,172 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="رابطہ"
+  currentPage="contact"
+  description="الفیصل ناشران سے رابطہ کریں — اردو بازار لاہور۔ کتابوں کے آرڈر، اسکول کے لیے بلک خریداری اور مدارس کے لیے خصوصی اسکیم"
+>
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>رابطہ کریں</h1>
+    <p>کتابوں کے آرڈر، استفسار یا کسی بھی معاملے میں ہم سے رابطہ کریں</p>
+  </div>
+
+  <!-- ── Contact Grid ───────────────────────────────── -->
+  <div class="contact-grid">
+
+    <!-- Left column: Contact details -->
+    <div>
+      <h2 style="font-size:1.5rem; margin-bottom:1.5rem; color:var(--color-primary);">رابطہ کی تفصیل</h2>
+
+      <div class="contact-item">
+        <div class="contact-item__icon">📍</div>
+        <div>
+          <div class="contact-item__label">پتہ</div>
+          <div class="contact-item__value">
+            الفیصل ناشران<br />
+            اردو بازار، لاہور<br />
+            پنجاب، پاکستان
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item__icon">📞</div>
+        <div>
+          <div class="contact-item__label">فون نمبر</div>
+          <div class="contact-item__value">
+            <a href="tel:xxx-xxxxxxx" style="color:var(--color-primary);">xxx-xxxxxxx</a><br />
+            <a href="tel:xxx-xxxxxxx" style="color:var(--color-primary);">xxx-xxxxxxx</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item__icon">✉️</div>
+        <div>
+          <div class="contact-item__label">ای میل</div>
+          <div class="contact-item__value">
+            <a href="mailto:info@alfaisalnashran.example.pk" style="color:var(--color-primary);">
+              info@alfaisalnashran.example.pk
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item__icon">🏫</div>
+        <div>
+          <div class="contact-item__label">قریبی نشانی</div>
+          <div class="contact-item__value">
+            اردو بازار لاہور — مسجد وزیر خان کے قریب<br />
+            تاریخی لاہور کا مرکزی کتابوں کا بازار
+          </div>
+        </div>
+      </div>
+
+      <!-- Opening hours -->
+      <div class="ornament-box" style="margin-top:1.5rem;">
+        <h3 style="font-size:1.1rem; margin-bottom:1rem; color:var(--color-primary);">اوقاتِ کار</h3>
+        <table class="hours-table">
+          <tbody>
+            <tr>
+              <td>پیر تا جمعرات</td>
+              <td>صبح ۹ بجے — شام ۷ بجے</td>
+            </tr>
+            <tr>
+              <td>جمعہ</td>
+              <td>دوپہر ۲ بجے — شام ۷ بجے</td>
+            </tr>
+            <tr>
+              <td>ہفتہ</td>
+              <td>صبح ۹ بجے — شام ۸ بجے</td>
+            </tr>
+            <tr>
+              <td>اتوار</td>
+              <td>صبح ۱۰ بجے — شام ۵ بجے</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right column: Special services -->
+    <div>
+      <h2 style="font-size:1.5rem; margin-bottom:1.5rem; color:var(--color-primary);">خصوصی خدمات</h2>
+
+      <!-- School / bulk order info -->
+      <div class="feature-card" style="margin-bottom:1.5rem;">
+        <div class="feature-card__icon">🎓</div>
+        <div class="feature-card__title">اسکول اور مدارس کے لیے</div>
+        <p class="feature-card__text">
+          اسکول اور مدارس کے لیے تھوک قیمت پر کتابیں دستیاب ہیں۔
+          مکمل نصاب کے سیٹ پر خصوصی رعایت — ہم سے رابطہ کریں۔
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:1.5rem;">
+        <div class="feature-card__icon">📦</div>
+        <div class="feature-card__title">ملک بھر ترسیل</div>
+        <p class="feature-card__text">
+          پاکستان کے ہر شہر میں کتابیں ڈاک کے ذریعے بھیجی جاتی ہیں۔
+          پانچ سو روپے سے زائد کے آرڈر پر ڈاک مفت۔
+        </p>
+      </div>
+
+      <div class="feature-card" style="margin-bottom:1.5rem;">
+        <div class="feature-card__icon">📋</div>
+        <div class="feature-card__title">ٹیچرز گائیڈ</div>
+        <p class="feature-card__text">
+          اساتذہ کے لیے خصوصی ٹیچرز گائیڈ دستیاب ہے — سبق کے منصوبے،
+          تدریسی مواد اور امتحانی سوالات کے نمونے۔
+        </p>
+      </div>
+
+      <!-- Quranic / Islamic quote -->
+      <div class="arabic-quote">
+        <p class="arabic-quote__text">
+          طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ
+        </p>
+        <p class="arabic-quote__ref">سنن ابن ماجہ — حدیث نمبر ۲۲۴</p>
+      </div>
+
+      <!-- Map placeholder -->
+      <div style="margin-top:1.5rem; background:var(--color-accent); border:1px solid var(--color-border); border-radius:8px; padding:2rem; text-align:center;">
+        <p style="color:var(--color-text-muted); font-size:0.9rem;">
+          🗺️ نقشہ جلد دستیاب ہوگا<br />
+          <strong style="color:var(--color-primary);">اردو بازار، لاہور</strong>
+        </p>
+        <img
+          src={`${base}images/map-placeholder.jpg`}
+          alt="الفیصل ناشران کا مقام — اردو بازار لاہور"
+          onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+          style="width:100%; height:auto; border-radius:6px; margin-top:0.75rem; max-height:180px; object-fit:cover;"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Bottom CTA ─────────────────────────────────── -->
+  <div style="background:var(--color-accent); padding:3rem 1.5rem; text-align:center;">
+    <h2 style="font-size:1.75rem; color:var(--color-primary); margin-bottom:0.75rem; font-family:var(--font-display);">
+      آج ہی رابطہ کریں
+    </h2>
+    <p style="color:var(--color-text-muted); margin-bottom:1.5rem;">
+      کتابوں کے آرڈر، بلک خریداری یا کسی بھی معاملے میں ہم حاضر ہیں
+    </p>
+    <a href="mailto:info@alfaisalnashran.example.pk" class="btn-primary" style="margin-inline-end:1rem;">
+      ای میل بھیجیں
+    </a>
+    <a href={`${base}catalog/`} class="btn-secondary">
+      کتابیں دیکھیں
+    </a>
+  </div>
+
+</SiteLayout>

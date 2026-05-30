@@ -1,0 +1,47 @@
+/*
+ * Shared Font Imports — Urdu Bazar Publisher Sites
+ * All fonts are free (SIL Open Font License) via Google Fonts CDN.
+ *
+ * Usage in each site: <link rel="stylesheet" href="/shared-fonts.css">
+ * Or import directly in a layout's <style> or global CSS.
+ *
+ * Fonts included:
+ *   1. Noto Nastaliq Urdu  — body text for all 10 sites
+ *   2. Gulzar              — display/decorative headings (sites 1, 5, 6, 10)
+ *   3. Noto Naskh Arabic   — Naskh-style alternative (sites 5, 6)
+ *
+ * Note: Mehr Nastaliq Web is not on Google Fonts; Noto Nastaliq Urdu is used
+ * as the modern Nastaliq alternative for sites 4, 7, 9 with weight variation.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+/*
+ * CSS Custom Properties for font families
+ * Each site's theme.css can override --font-display for its heading font.
+ */
+:root {
+  --font-body: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+  --font-display: 'Gulzar', 'Noto Nastaliq Urdu', serif;
+  --font-naskh: 'Noto Naskh Arabic', serif;
+}
+
+/* Base RTL body defaults */
+body {
+  font-family: var(--font-body);
+  direction: rtl;
+  text-align: right;
+  line-height: 2;        /* Nastaliq needs generous line height */
+  font-size: 1.125rem;   /* 18px base — Nastaliq is smaller at 16px */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+/* Utility classes for font switching */
+.font-nastaliq { font-family: 'Noto Nastaliq Urdu', serif; }
+.font-gulzar   { font-family: 'Gulzar', 'Noto Nastaliq Urdu', serif; }
+.font-naskh    { font-family: 'Noto Naskh Arabic', serif; }

@@ -1,0 +1,206 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  {
+    year: '۱۸۹۴',
+    title: 'ادارے کی بنیاد',
+    desc: 'مولوی فیروزالدین نے لاہور کے اردو بازار میں ایک چھوٹی کتابوں کی دکان قائم کی — فیروز سنز کا آغاز۔',
+  },
+  {
+    year: '۱۹۱۰',
+    title: 'فیروز اللغات کی اشاعت',
+    desc: 'اردو کی سب سے جامع لغت "فیروز اللغات" کا پہلا ایڈیشن شائع ہوا جس نے اردو ادب میں انقلاب برپا کیا۔',
+  },
+  {
+    year: '۱۹۳۵',
+    title: 'تعلیمی کتابوں کا آغاز',
+    desc: 'اسکول اور کالج کی سطح پر تعلیمی نصابی کتابوں کی اشاعت کا باضابطہ آغاز کیا گیا۔',
+  },
+  {
+    year: '۱۹۴۷',
+    title: 'قیامِ پاکستان کے بعد',
+    desc: 'آزادی کے بعد فیروز سنز نے پاکستان میں اردو زبان و ادب کے فروغ کو اپنا قومی فریضہ قرار دیا۔',
+  },
+  {
+    year: '۱۹۶۰',
+    title: 'بچوں کے ادب کا قیام',
+    desc: 'بچوں کے لیے خصوصی کتابوں، کہانیوں اور تصویری انسائیکلوپیڈیا کی اشاعت کا سلسلہ شروع کیا گیا۔',
+  },
+  {
+    year: '۱۹۸۵',
+    title: 'جدید ایڈیشن',
+    desc: 'فیروز اللغات کا جدید اور مکمل ایڈیشن شائع ہوا جس میں ایک لاکھ سے زائد الفاظ شامل تھے۔',
+  },
+  {
+    year: '۲۰۰۰',
+    title: 'ڈیجیٹل دور میں قدم',
+    desc: 'الیکٹرانک پبلشنگ اور آن لائن وسائل کے ذریعے نئی نسل تک پہنچنے کا عزم کیا۔',
+  },
+  {
+    year: '۲۰۲۴',
+    title: '۱۳۰ سال کا سفر',
+    desc: 'ۖ۱۳۰ برس کا شاندار سفر — آج بھی علم کی روشنی پھیلانے کا عزم برقرار ہے۔',
+  },
+];
+
+const values = [
+  {
+    icon: '📚',
+    title: 'علمی معیار',
+    text: 'ہر کتاب کی ترتیب، ترجمہ اور پروف ریڈنگ اعلیٰ تعلیم یافتہ ماہرین کی نگرانی میں ہوتی ہے۔',
+  },
+  {
+    icon: '🌟',
+    title: 'اردو کا فروغ',
+    text: 'اردو زبان کی ترویج اور ترقی ہمارا بنیادی مشن ہے — ہم اردو کو زندہ رکھنے کے لیے پرعزم ہیں۔',
+  },
+  {
+    icon: '🎓',
+    title: 'تعلیمی خدمت',
+    text: 'پاکستان کے ہر طالب علم تک معیاری تعلیمی مواد پہنچانا ہماری ترجیح ہے۔',
+  },
+  {
+    icon: '🏛️',
+    title: 'تاریخی وراثت',
+    text: 'ایک صدی سے زائد کی روایت اور اعتماد — فیروز سنز پر نسلوں کا بھروسہ ہے۔',
+  },
+];
+---
+
+<SiteLayout
+  title="ہمارے بارے میں — فیروز سنز"
+  description="فیروز سنز کی تاریخ، مشن اور اقدار — ۱۸۹۴ء سے اردو ادب و تعلیم کی خدمت میں مصروف"
+  currentPage="about"
+>
+
+  <!-- ── Page Header ── -->
+  <div class="page-header">
+    <div class="page-header__inner">
+      <span class="page-header__eyebrow">ہمارا تعارف</span>
+      <h1 class="page-header__title">ہمارے بارے میں</h1>
+      <p class="page-header__desc">
+        ۱۸۹۴ء سے علم و ادب کی خدمت میں — فیروز سنز کی تاریخ اور مشن
+      </p>
+    </div>
+  </div>
+
+  <!-- ── About Intro ── -->
+  <section class="section" aria-label="تعارف">
+    <div class="section__inner">
+      <div class="about-intro">
+        <div class="about-intro__text">
+          <h2>پاکستان کا سب سے قدیم اشاعتی ادارہ</h2>
+          <p>
+            فیروز سنز کی بنیاد ۱۸۹۴ء میں لاہور کے تاریخی اردو بازار میں رکھی گئی۔ مولوی فیروزالدین نے ایک معمولی کتابوں کی دکان سے جو سفر شروع کیا، وہ آج ایک صدی سے زائد عرصے کے بعد بھی جاری ہے۔
+          </p>
+          <p>
+            "فیروز اللغات" — اردو کی سب سے جامع اور مستند لغت — اس ادارے کا سب سے قابلِ فخر کارنامہ ہے۔ یہ لغت آج بھی لاکھوں طالب علموں، اساتذہ اور ادیبوں کے لیے ناگزیر حوالہ ہے۔
+          </p>
+          <p>
+            ہم تعلیمی، لغاتی، ادبی اور بچوں کی کتابوں کی اشاعت میں پیش پیش ہیں اور پاکستان بھر میں ہمارے ۱۰۰ سے زائد سیلز پوائنٹس موجود ہیں۔
+          </p>
+        </div>
+        <div class="about-intro__image">
+          <img
+            src={`${base}placeholder.svg`}
+            alt="فیروز سنز کا دفتر لاہور"
+            onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ── -->
+  <div class="stats-bar" aria-label="اعداد و شمار">
+    <div class="stats-bar__inner">
+      <div class="stats-bar__item">
+        <div class="stats-bar__number">۱۸۹۴</div>
+        <div class="stats-bar__label">سنہ تاسیس</div>
+      </div>
+      <div class="stats-bar__item">
+        <div class="stats-bar__number">۵۰۰۰+</div>
+        <div class="stats-bar__label">کتابوں کا ذخیرہ</div>
+      </div>
+      <div class="stats-bar__item">
+        <div class="stats-bar__number">۲۰۰+</div>
+        <div class="stats-bar__label">مصنفین</div>
+      </div>
+      <div class="stats-bar__item">
+        <div class="stats-bar__number">۱۰۰+</div>
+        <div class="stats-bar__label">سیلز پوائنٹس</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Our Values ── -->
+  <section class="section section--alt" aria-label="ہماری اقدار">
+    <div class="section__inner">
+      <div class="section__header">
+        <h2 class="section__title">ہماری اقدار</h2>
+        <p class="section__subtitle">
+          وہ اصول جن پر فیروز سنز نے ایک صدی سے زائد عرصے تک اپنا کام جاری رکھا
+        </p>
+      </div>
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <span class="value-card__icon">{v.icon}</span>
+            <h3 class="value-card__title">{v.title}</h3>
+            <p class="value-card__text">{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Timeline ── -->
+  <section class="section" aria-label="ہماری تاریخ">
+    <div class="section__inner">
+      <div class="section__header">
+        <h2 class="section__title">سفر کے اہم پڑاؤ</h2>
+        <p class="section__subtitle">
+          ۱۸۹۴ء سے آج تک — فیروز سنز کی تاریخ کے روشن باب
+        </p>
+      </div>
+      <div style="max-width: 720px; margin-inline: auto;">
+        <div class="timeline">
+          {milestones.map(m => (
+            <div class="timeline__item">
+              <span class="timeline__year">{m.year}</span>
+              <h3 class="timeline__title">{m.title}</h3>
+              <p class="timeline__desc">{m.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mission Statement ── -->
+  <section
+    class="section"
+    style="background-color:var(--color-primary); color:#fff; padding-block:4rem;"
+    aria-label="ہمارا مشن"
+  >
+    <div class="section__inner" style="text-align:center; max-width:700px;">
+      <h2 style="font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.25rem); color:#fff; margin-block-end:1.25rem; line-height:1.5;">
+        ہمارا مشن
+      </h2>
+      <p style="color:rgba(255,255,255,0.85); line-height:2.2; font-size:1.1rem; margin-block-end:2rem;">
+        "اردو زبان کو زندہ، بالیدہ اور ترقی پذیر رکھنا — ہر بچے، طالب علم اور قاری تک علم کی روشنی پہنچانا"
+      </p>
+      <a
+        href={`${base}catalog/`}
+        style="display:inline-block; background:var(--color-secondary); color:#fff; padding-inline:2rem; padding-block:0.75rem; border-radius:4px; font-weight:700; font-size:1rem; text-decoration:none; transition:opacity 0.2s;"
+      >
+        ہماری کتابیں دیکھیں
+      </a>
+    </div>
+  </section>
+
+</SiteLayout>

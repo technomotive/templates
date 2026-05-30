@@ -1,0 +1,71 @@
+---
+/**
+ * SiteLayout.astro — Self-contained layout for فیروز سنز (Ferozsons)
+ *
+ * Props:
+ *   title       : Page <title> string (Urdu)
+ *   description : Meta description (Urdu)
+ *   currentPage : Active nav key — 'home' | 'about' | 'catalog' | 'contact'
+ */
+import NavBar  from '../components/NavBar.astro';
+import Footer  from '../components/Footer.astro';
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPage?: 'home' | 'about' | 'catalog' | 'contact';
+}
+
+const {
+  title,
+  description = 'فیروز سنز — ۱۸۹۴ء سے تعلیمی، لغاتی اور ادبی کتابوں کی اشاعت',
+  currentPage = 'home',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const siteName = 'فیروز سنز';
+---
+
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Primary Meta -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name"   content={siteName} />
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href={`${base}placeholder.svg`} />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <NavBar siteName={siteName} currentPage={currentPage} />
+  <main>
+    <slot />
+  </main>
+  <Footer
+    siteName={siteName}
+    foundedYear="۱۸۹۴"
+    address="اردو بازار، لاہور، پاکستان"
+    phone="xxx-xxxxxxx"
+    email="info@example.pk"
+  />
+</body>
+</html>

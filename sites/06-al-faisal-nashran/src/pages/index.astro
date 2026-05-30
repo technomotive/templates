@@ -1,0 +1,277 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    src: `${OL}/2103028-L.jpg`,
+    title: 'اسلامیات — جماعت ہشتم',
+    author: 'الفیصل ناشران — مصنفین بورڈ',
+    blurb: 'پنجاب کریکولم کے مطابق آٹھویں جماعت کے لیے اسلامیات کی مستند نصابی کتاب',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/13164927-L.jpg`,
+    title: 'سیرت النبی ﷺ — طلبہ کے لیے',
+    author: 'مولانا ظفر الدین — الفیصل ناشران',
+    blurb: 'اسکول و کالج طلبہ کے لیے آسان زبان میں سیرتِ نبوی کا جامع بیان',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/1130518-L.jpg`,
+    title: 'اردو قواعد — ثانوی درجہ',
+    author: 'ڈاکٹر فرحت احمد — الفیصل ناشران',
+    blurb: 'میٹرک اور انٹر کے لیے جامع اردو گرامر اور قواعد کی رہنما کتاب',
+    badge: 'نصابی',
+  },
+  {
+    src: `${OL}/10355209-L.jpg`,
+    title: 'عربی قاعدہ — ابتدائی',
+    author: 'الفیصل ناشران — ماہرین عربی',
+    blurb: 'مدرسہ اور اسکول کے ابتدائی طلبہ کے لیے عربی سیکھنے کا آسان طریقہ',
+    badge: 'نئی اشاعت',
+  },
+];
+---
+
+<SiteLayout title="صفحہ اول" currentPage="home">
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero">
+    <!-- Decorative double-border frame -->
+    <div class="hero__frame" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <!-- Bismillah calligraphy -->
+      <span class="hero__bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+
+      <span class="hero__tag">اردو بازار لاہور — قائم ۱۹۶۸ء</span>
+      <h1 class="hero__title">الفیصل ناشران</h1>
+
+      <!-- Calligraphic ornament line -->
+      <div class="hero__ornament" aria-hidden="true">
+        <span class="hero__ornament-symbol">❧</span>
+      </div>
+
+      <p class="hero__tagline">
+        تعلیمی و اسلامی کتابوں کا مرکز — اسکول، کالج اور مدرسہ نصاب
+      </p>
+
+      <div class="gold-divider">
+        <span class="gold-divider__symbol">✦</span>
+      </div>
+
+      <a href={`${base}catalog/`} class="hero__cta">ہماری کتابیں دیکھیں</a>
+    </div>
+  </section>
+
+  <!-- ── Decorative SVG calligraphy border band ──────────── -->
+  <div style="background:#ffffff; border-bottom:1px solid var(--color-border); overflow:hidden; line-height:0;">
+    <svg viewBox="0 0 1200 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%; display:block;">
+      <!-- Repeating geometric border pattern: diamond + lines -->
+      <rect width="1200" height="28" fill="#ffffff"/>
+      <!-- Top line -->
+      <line x1="0" y1="4" x2="1200" y2="4" stroke="#d4b896" stroke-width="1"/>
+      <!-- Bottom line -->
+      <line x1="0" y1="24" x2="1200" y2="24" stroke="#d4b896" stroke-width="1"/>
+      <!-- Diamond ornaments repeated -->
+      {Array.from({length: 17}).map((_, i) => (
+        <g transform={`translate(${i * 72 + 24}, 14)`}>
+          <polygon points="0,-6 7,0 0,6 -7,0" fill="none" stroke="#c8a96e" stroke-width="1"/>
+          <circle cx="0" cy="0" r="2" fill="#c8a96e"/>
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <!-- ── Category Badges ────────────────────────────────── -->
+  <div style="background:#ffffff; padding:1.5rem 1.5rem 0; border-bottom:1px solid var(--color-border);">
+    <div style="max-width:1200px; margin:0 auto; text-align:center; padding-bottom:1.25rem;">
+      <a href={`${base}catalog/`} class="category-badge">اسلامیات نصاب</a>
+      <a href={`${base}catalog/`} class="category-badge">اردو قواعد</a>
+      <a href={`${base}catalog/`} class="category-badge">عربی سیکھیں</a>
+      <a href={`${base}catalog/`} class="category-badge">سیرت النبی ﷺ</a>
+      <a href={`${base}catalog/`} class="category-badge">مدرسہ نصاب</a>
+      <a href={`${base}catalog/`} class="category-badge">اخلاقیات</a>
+      <a href={`${base}catalog/`} class="category-badge">دینی تعلیم</a>
+      <a href={`${base}catalog/`} class="category-badge">اسکول کتابیں</a>
+    </div>
+  </div>
+
+  <!-- ── Featured Books ─────────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">نمایاں اشاعتیں</h2>
+      <p class="section__subheading">ہماری سب سے مقبول تعلیمی و اسلامی کتابیں</p>
+      <div class="book-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            src={book.src}
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge || undefined}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href={`${base}catalog/`} class="btn-primary">پوری فہرست دیکھیں</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Quranic Quote ───────────────────────────────────── -->
+  <section class="section" style="padding-top:2rem; padding-bottom:2rem;">
+    <div class="arabic-quote" style="max-width:700px; margin:0 auto;">
+      <p class="arabic-quote__text">
+        اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَ
+      </p>
+      <p class="arabic-quote__ref">سورۃ العلق — آیت ۱</p>
+    </div>
+  </section>
+
+  <!-- ── Services / Features ────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">ہماری خصوصیات</h2>
+      <p class="section__subheading">الفیصل ناشران — کیوں ہمیں منتخب کریں؟</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:2rem;">
+        <div class="feature-card">
+          <div class="feature-card__icon">📚</div>
+          <div class="feature-card__title">مستند نصابی کتابیں</div>
+          <p class="feature-card__text">پنجاب کریکولم بورڈ کے مطابق اسکول، کالج اور مدرسہ کے لیے تمام جماعتوں کی کتابیں</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">🕌</div>
+          <div class="feature-card__title">دینی تعلیم</div>
+          <p class="feature-card__text">اسلامیات، سیرت النبی ﷺ، قرآن فہمی اور اخلاقیات — ہر سطح کے طلبہ کے لیے</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">🎓</div>
+          <div class="feature-card__title">اسکول و کالج</div>
+          <p class="feature-card__text">پچاس سال سے پاکستان کے ہزاروں اسکولوں اور کالجوں میں ہماری کتابیں پڑھائی جاتی ہیں</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">✍️</div>
+          <div class="feature-card__title">عربی و اردو ماہرین</div>
+          <p class="feature-card__text">ماہرِ تعلیم اور دینی علماء کی نگرانی میں تیار — اردو قواعد اور عربی سیکھنے کی بہترین کتابیں</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── About Teaser ───────────────────────────────────── -->
+  <section class="section">
+    <div class="about-teaser">
+      <div class="about-teaser__text">
+        <h2>الفیصل ناشران کے بارے میں</h2>
+        <p>
+          الفیصل ناشران ۱۹۶۸ء میں اردو بازار لاہور میں قائم ہوئی۔ پانچ دہائیوں سے
+          زائد عرصے میں یہ ادارہ تعلیمی اور اسلامی کتابوں کی اشاعت میں پاکستان کا
+          ایک معتبر نام بن چکا ہے۔
+        </p>
+        <p>
+          اسکول، کالج اور مدرسہ کے نصاب سے لے کر سیرت، اسلامیات، اردو قواعد اور
+          عربی تعلیم تک — ہر موضوع پر مستند کتابیں ہمارا امتیاز ہیں۔
+        </p>
+        <a href={`${base}about/`} class="about-teaser__link">مزید جانیں</a>
+      </div>
+      <div class="about-teaser__visual">
+        <!-- Parchment / calligraphy decorative SVG -->
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer frame — double border effect -->
+          <rect x="6" y="6" width="248" height="248" rx="10" stroke="#c8a96e" stroke-width="2" opacity="0.7"/>
+          <rect x="16" y="16" width="228" height="228" rx="6" stroke="#c8a96e" stroke-width="1" opacity="0.4"/>
+          <!-- Warm beige background -->
+          <rect x="17" y="17" width="226" height="226" rx="5" fill="#f5ede0" opacity="0.6"/>
+          <!-- Central diamond / Islamic geometric -->
+          <polygon points="130,28 222,130 130,232 38,130" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.5"/>
+          <polygon points="130,52 198,130 130,208 62,130" fill="none" stroke="#5c3d1e" stroke-width="1" opacity="0.35"/>
+          <!-- Central book icon area -->
+          <circle cx="130" cy="130" r="32" fill="#5c3d1e" opacity="0.12"/>
+          <circle cx="130" cy="130" r="20" fill="#c8a96e" opacity="0.22"/>
+          <!-- Open book at center -->
+          <rect x="112" y="118" width="36" height="26" rx="2" fill="#5c3d1e" opacity="0.55"/>
+          <line x1="130" y1="118" x2="130" y2="144" stroke="#c8a96e" stroke-width="1.5" opacity="0.9"/>
+          <!-- Page lines left -->
+          <line x1="116" y1="123" x2="128" y2="123" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="116" y1="128" x2="128" y2="128" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="116" y1="133" x2="128" y2="133" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="116" y1="138" x2="128" y2="138" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <!-- Page lines right -->
+          <line x1="132" y1="123" x2="144" y2="123" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="132" y1="128" x2="144" y2="128" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="132" y1="133" x2="144" y2="133" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="132" y1="138" x2="144" y2="138" stroke="#f5ede0" stroke-width="0.8" opacity="0.7"/>
+          <!-- Corner star ornaments -->
+          <circle cx="38"  cy="38"  r="5" fill="#c8a96e" opacity="0.65"/>
+          <circle cx="222" cy="38"  r="5" fill="#c8a96e" opacity="0.65"/>
+          <circle cx="222" cy="222" r="5" fill="#c8a96e" opacity="0.65"/>
+          <circle cx="38"  cy="222" r="5" fill="#c8a96e" opacity="0.65"/>
+          <!-- Cross axis lines -->
+          <line x1="130" y1="28"  x2="130" y2="232" stroke="#c8a96e" stroke-width="0.75" opacity="0.25"/>
+          <line x1="28"  y1="130" x2="232" y2="130" stroke="#c8a96e" stroke-width="0.75" opacity="0.25"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Banner ───────────────────────────────────── -->
+  <div class="stats-banner">
+    <div class="stats-banner__inner">
+      <div>
+        <div class="stats-banner__number">۵۵+</div>
+        <div class="stats-banner__label">سال کا تجربہ</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۳۰۰+</div>
+        <div class="stats-banner__label">نصابی عنوانات</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۵۰۰۰+</div>
+        <div class="stats-banner__label">اسکول ہمیں استعمال کرتے ہیں</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۱۰ لاکھ+</div>
+        <div class="stats-banner__label">طلبہ تک رسائی</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Category Split ─────────────────────────────────── -->
+  <section class="section">
+    <h2 class="section__heading">ہماری اشاعتی اقسام</h2>
+    <p class="section__subheading">تعلیمی اور دینی — دونوں شعبوں میں بے مثال</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:2rem;">
+      <!-- Educational -->
+      <div style="background:#ffffff; border:2px solid var(--color-border); border-top:4px solid var(--color-primary); border-radius:10px; padding:2rem; box-shadow:0 3px 12px rgba(92,61,30,0.09);">
+        <div style="font-size:2.25rem; margin-bottom:0.75rem;">📘</div>
+        <h3 style="font-size:1.3rem; color:var(--color-primary); margin-bottom:0.75rem;">تعلیمی کتابیں</h3>
+        <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:2;">اسکول، کالج اور یونیورسٹی کے نصاب کے مطابق اردو، اسلامیات، معاشرتی علوم اور دیگر مضامین کی کتابیں</p>
+        <a href={`${base}catalog/`} style="display:inline-block; margin-top:1rem; color:var(--color-primary); font-weight:600; border-bottom:2px solid var(--color-secondary);">دیکھیں ←</a>
+      </div>
+      <!-- Islamic -->
+      <div style="background:#ffffff; border:2px solid var(--color-border); border-top:4px solid var(--color-secondary); border-radius:10px; padding:2rem; box-shadow:0 3px 12px rgba(92,61,30,0.09);">
+        <div style="font-size:2.25rem; margin-bottom:0.75rem;">🕌</div>
+        <h3 style="font-size:1.3rem; color:var(--color-primary); margin-bottom:0.75rem;">دینی کتابیں</h3>
+        <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:2;">مدرسہ نصاب، سیرت النبی ﷺ، اسلامیات، عربی تعلیم، قرآن فہمی اور اخلاقیات کی مستند اشاعتیں</p>
+        <a href={`${base}catalog/`} style="display:inline-block; margin-top:1rem; color:var(--color-primary); font-weight:600; border-bottom:2px solid var(--color-secondary);">دیکھیں ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Newsletter / CTA ───────────────────────────────── -->
+  <div style="background:var(--color-accent); padding:3rem 1.5rem; text-align:center;">
+    <h2 style="font-size:1.75rem; color:var(--color-primary); margin-bottom:0.75rem; font-family:var(--font-display);">
+      نئی اشاعتوں کی اطلاع پائیں
+    </h2>
+    <p style="color:var(--color-text-muted); margin-bottom:1.5rem;">
+      ہر ماہ نئی تعلیمی و دینی کتابوں کی فہرست اپنے پتے پر پائیں
+    </p>
+    <a href={`${base}contact/`} class="btn-secondary">ہم سے رابطہ کریں</a>
+  </div>
+
+</SiteLayout>

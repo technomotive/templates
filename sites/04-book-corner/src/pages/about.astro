@@ -1,0 +1,106 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  { year: '۲۰۱۰ء', event: 'بک کارنر کی بنیاد جہلم کے مرکزی بازار میں رکھی گئی — جدید کتابوں کا پہلا اسٹور' },
+  { year: '۲۰۱۲ء', event: 'اردو تراجم کا خصوصی سیکشن کھولا گیا — بین الاقوامی بہترین فروش کتابیں' },
+  { year: '۲۰۱۴ء', event: 'پانچ سو سے زائد عنوانات کا ذخیرہ مکمل ہوا — پنجاب کے بڑے ناشرین سے معاہدے' },
+  { year: '۲۰۱۶ء', event: 'آن لائن آرڈر کی سہولت کا آغاز — ملک بھر میں ڈاک کے ذریعے کتابیں' },
+  { year: '۲۰۱۸ء', event: 'جہلم بک فیسٹیول کا اہتمام — مقامی مصنفین کی حوصلہ افزائی' },
+  { year: '۲۰۲۰ء', event: 'ایک ہزار سے زائد عنوانات — سوانح، خود ترقیاتی اور فکشن میں توسیع' },
+  { year: '۲۰۲۲ء', event: 'طلباء کے لیے خصوصی رعایتی اسکیم — تعلیمی کتابوں کا نیا شعبہ' },
+  { year: '۲۰۲۴ء', event: 'تین ہزار سے زائد عنوانات — جدید ڈیجیٹل کیٹالاگ اور نئی ویب سائٹ' },
+];
+---
+
+<SiteLayout title="ہمارے بارے میں" currentPage="about"
+  description="بک کارنر جہلم — جدید پاکستانی کتب فروش، ہماری کہانی اور سفر">
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہمارے بارے میں</h1>
+    <p>جدید کتابوں کا سفر — ۲۰۱۰ء سے اب تک</p>
+  </div>
+
+  <!-- ── Main Content ───────────────────────────────── -->
+  <div class="about-content">
+
+    <!-- Founder / store image slot -->
+    <div style="text-align:center; margin-bottom:2.5rem;">
+      <img
+        src={`${base}images/team/founder.jpg`}
+        alt="بانیٔ بک کارنر"
+        onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+        class="founder-img-slot"
+        width="200"
+        height="200"
+        loading="lazy"
+      />
+      <p style="color:var(--color-text-muted); font-size:0.9rem;">بانیٔ بک کارنر — جہلم</p>
+    </div>
+
+    <h2>ہماری کہانی</h2>
+    <p>
+      بک کارنر کا آغاز ۲۰۱۰ء میں جہلم کے مرکزی بازار میں ہوا۔ بانیٔ بک کارنر کا
+      خواب تھا کہ جہلم جیسے چھوٹے شہر کے لوگوں کو بھی جدید دور کی بہترین کتابیں
+      آسانی سے مل سکیں — چاہے وہ بین الاقوامی بہترین فروش کتابوں کے اردو تراجم ہوں
+      یا پاکستانی مصنفین کی تازہ ترین تخلیقات۔
+    </p>
+
+    <p>
+      ہم نے شروع سے ہی جدید موضوعات کو ترجیح دی — سوانح عمریاں، خود ترقیاتی کتابیں،
+      موجودہ حالات پر تجزیے، مقبول فکشن اور یادداشتیں۔ آج ہمارے پاس تین ہزار سے
+      زائد عنوانات ہیں اور ہم پاکستان بھر کے قارئین کو خدمات فراہم کرتے ہیں۔
+    </p>
+
+    <h2>ہمارا مشن</h2>
+    <p>
+      ہمارا مقصد جدید علم اور خیالات کو اردو قارئین تک پہنچانا ہے۔ ہم یقین رکھتے
+      ہیں کہ زبان کی رکاوٹ کسی کو علم سے محروم نہیں کرنی چاہیے۔ اسی لیے ہم
+      بہترین بین الاقوامی کتابوں کے معیاری اردو تراجم لاتے ہیں اور پاکستانی
+      مصنفین کو اپنے پلیٹ فارم کے ذریعے نمایاں کرتے ہیں۔
+    </p>
+
+    <h2>ہماری خصوصیت</h2>
+    <p>
+      بک کارنر صرف ایک کتاب کی دکان نہیں — یہ جہلم کا ادبی مرکز ہے۔ ہم باقاعدگی سے
+      کتابی نشستیں، مصنفین سے ملاقاتیں اور مطالعہ کے حلقے منعقد کرتے ہیں۔
+      ہمارے تجربہ کار عملے سے آپ کو پڑھنے کی بہترین سفارش مل سکتی ہے۔
+    </p>
+
+    <h2>ہمارا سفر</h2>
+    <div class="timeline">
+      {milestones.map(m => (
+        <div class="timeline__item">
+          <div class="timeline__year">{m.year}</div>
+          <div class="timeline__event">{m.event}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Categories section -->
+    <h2>ہمارے موضوعات</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 2rem;">
+      <span class="category-badge">سوانح عمریاں</span>
+      <span class="category-badge">خود ترقیاتی</span>
+      <span class="category-badge">موجودہ حالات</span>
+      <span class="category-badge">مقبول فکشن</span>
+      <span class="category-badge">یادداشتیں</span>
+      <span class="category-badge">سیاست</span>
+      <span class="category-badge">تجارت و معیشت</span>
+      <span class="category-badge">نفسیات</span>
+      <span class="category-badge">بچوں کی کتابیں</span>
+      <span class="category-badge">اردو ادب</span>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:3rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href={`${base}catalog/`} class="btn-primary">ہماری کتابیں دیکھیں</a>
+      <a href={`${base}contact/`} class="btn-secondary">رابطہ کریں</a>
+    </div>
+
+  </div>
+
+</SiteLayout>

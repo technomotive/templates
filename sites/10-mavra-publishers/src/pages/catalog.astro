@@ -1,0 +1,213 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const books = [
+  {
+    title: 'خوشبو',
+    author: 'پروین شاکر',
+    blurb: 'پروین شاکر کا پہلا اور سب سے محبوب شعری مجموعہ — نسائی احساس، محبت اور حسن کی لازوال شاعری۔',
+    badge: 'مقبول',
+    src: `${OL}/4265120-L.jpg`,
+  },
+  {
+    title: 'صد برگ',
+    author: 'پروین شاکر',
+    blurb: 'محبت اور تنہائی کے درمیان بسی غزلیں اور نظمیں — پروین شاکر کی شاعری کا دوسرا سنگ میل۔',
+    badge: 'شاعری',
+    src: `${OL}/8671830-L.jpg`,
+  },
+  {
+    title: 'راجہ گدھ',
+    author: 'بانو قدسیہ',
+    blurb: 'اردو ادب کا شاہکار ناول — اخلاقیات، حلال و حرام اور انسانی روح کی گہری اور فلسفیانہ کہانی۔',
+    badge: 'مقبول',
+    src: `${OL}/13219009-L.jpg`,
+  },
+  {
+    title: 'امربیل',
+    author: 'بانو قدسیہ',
+    blurb: 'بانو قدسیہ کا دوسرا بڑا ناول — عورت کی خودداری، محبت اور سماجی کشمکش کا بے مثال بیان۔',
+    badge: 'ناول',
+    src: `${OL}/12797151-L.jpg`,
+  },
+  {
+    title: 'بد تمیزی',
+    author: 'فہمیدہ ریاض',
+    blurb: 'فہمیدہ ریاض کی بے باک اور انقلابی نظمیں — عورت کی آزادی اور سماجی شعور کا اعلیٰ اظہار۔',
+    badge: 'شاعری',
+    src: `${OL}/10872519-L.jpg`,
+  },
+  {
+    title: 'پتھر کی زبان',
+    author: 'فہمیدہ ریاض',
+    blurb: 'فہمیدہ ریاض کا مکمل کلیات — ایک نسل کی آواز، سیاسی چیتنا اور نسائی انقلاب کا سفرنامہ۔',
+    badge: 'شاعری',
+    src: `${OL}/13877901-L.jpg`,
+  },
+  {
+    title: 'ٹیڑھی لکیر',
+    author: 'عصمت چغتائی',
+    blurb: 'عصمت چغتائی کا یادگار ناول — ایک عورت کی جدوجہد، خودشناسی اور سماج سے ٹکراؤ کی کہانی۔',
+    badge: 'ناول',
+    src: `${OL}/6388067-L.jpg`,
+  },
+  {
+    title: 'لحاف اور دیگر افسانے',
+    author: 'عصمت چغتائی',
+    blurb: 'عصمت چغتائی کے بہترین افسانوں کا مجموعہ — سماجی حقیقت اور عورت کی زندگی کا بے باک اظہار۔',
+    badge: 'افسانہ',
+    src: `${OL}/8834922-L.jpg`,
+  },
+  {
+    title: 'بے نام مسافت',
+    author: 'زہرہ نگاہ',
+    blurb: 'زہرہ نگاہ کی نثری نظمیں اور غزلیں — وجود، خودشناسی اور عصری حساسیت کا خوبصورت اظہار۔',
+    badge: 'شاعری',
+    src: `${OL}/12733695-L.jpg`,
+  },
+  {
+    title: 'لب گویا',
+    author: 'کشور ناہید',
+    blurb: 'کشور ناہید کی آزاد نظمیں — آزادی، سرکشی اور عورت کی آواز کا بے باک اور پرجوش اظہار۔',
+    badge: 'شاعری',
+    src: `${OL}/598295-L.jpg`,
+  },
+  {
+    title: 'پیر کامل',
+    author: 'عمیرہ احمد',
+    blurb: 'عمیرہ احمد کا عظیم ناول — ایمان، محبت اور روحانی سفر کی دلکش اور پرسوز کہانی۔',
+    badge: 'مقبول',
+    src: `${OL}/12527882-L.jpg`,
+  },
+  {
+    title: 'موسم بے وفا کا',
+    author: 'فرحت اشتیاق',
+    blurb: 'فرحت اشتیاق کا رومانی ناول — محبت، دھوکے اور دوبارہ زندگی پر یقین کی ایک جدید اردو کہانی۔',
+    badge: 'ناول',
+    src: `${OL}/4788413-L.jpg`,
+  },
+];
+
+const categories = [
+  'تمام کتابیں',
+  'مقبول',
+  'شاعری',
+  'ناول',
+  'افسانہ',
+  'کلاسک',
+];
+---
+
+<SiteLayout
+  title="ہماری کتابیں — ماورا پبلشرز"
+  description="ماورا پبلشرز کی مکمل فہرست — پروین شاکر، بانو قدسیہ، فہمیدہ ریاض، عصمت چغتائی، عمیرہ احمد اور فرحت اشتیاق کی شاعری، ناول اور افسانے۔"
+  currentPage="catalog"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">ہماری کتابیں</h1>
+      <p class="page-banner__desc">
+        خواتین قلمکاروں کی شاعری، ناول اور افسانوں کا خزینہ — ماورا پبلشرز کی ادبی دنیا میں خوش آمدید
+      </p>
+    </div>
+  </div>
+
+  <!-- Catalog Section -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Category Filter -->
+      <div style="margin-block-end:1.25rem;">
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-block-end:0.75rem;">زمرہ کے مطابق دیکھیں:</p>
+        <div class="filter-bar" role="list" aria-label="زمرے کے مطابق فلٹر">
+          {categories.map((cat, i) => (
+            <button
+              class={`filter-btn${i === 0 ? ' filter-btn--active' : ''}`}
+              type="button"
+              role="listitem"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Badge Key -->
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-block-end:2rem; align-items:center;">
+        <span style="font-size:0.85rem; color:var(--color-text-muted);">اقسام:</span>
+        <span class="badge-shairi">شاعری</span>
+        <span class="badge-novel">ناول</span>
+        <span class="badge-afsana">افسانہ</span>
+      </div>
+
+      <!-- Books Grid -->
+      <div class="books-grid">
+        {books.map(book => (
+          <BookCard
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge}
+            src={book.src}
+          />
+        ))}
+      </div>
+
+      <!-- Note -->
+      <div style="
+        margin-block-start: 3rem;
+        padding: 1.5rem 1.75rem;
+        background-color: var(--color-accent);
+        border: 1px solid var(--color-border);
+        border-inline-start: 2px solid var(--color-secondary);
+        border-radius: 6px;
+        text-align: center;
+      ">
+        <p style="color:var(--color-text); margin:0; font-size:1rem; line-height:2;">
+          اوپر دکھائی گئی کتابوں کے علاوہ مزید ادبی مجموعے دستیاب ہیں۔
+          مکمل فہرست اور آرڈر کے لیے <a href={`${base}contact/`} style="color:var(--color-primary); font-weight:600;">ہم سے رابطہ کریں</a>۔
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writers Spotlight -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">خواتین قلمکار</span>
+        <h2 class="section-heading__title">نمایاں شاعرات و ادیبائیں</h2>
+        <p class="section-heading__desc">
+          وہ عظیم خواتین جن کی تخلیقات نے اردو ادب کو نئی بلندیوں پر پہنچایا
+        </p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem;">
+        <div class="milestone-card">
+          <div class="milestone-card__year">شاعری</div>
+          <div class="milestone-card__title">غزل و نظم</div>
+          <p class="milestone-card__desc">پروین شاکر، فہمیدہ ریاض، زہرہ نگاہ اور کشور ناہید — اردو کی عظیم شاعرات جن کی آواز ہم نے قارئین تک پہنچائی۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year">ناول</div>
+          <div class="milestone-card__title">اردو ناول نگاری</div>
+          <p class="milestone-card__desc">بانو قدسیہ، عصمت چغتائی، عمیرہ احمد اور فرحت اشتیاق — معاصر اردو ناول کی نامور ادیبائیں۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year">افسانہ</div>
+          <div class="milestone-card__title">مختصر کہانیاں</div>
+          <p class="milestone-card__desc">عورت کی زندگی، محبت، جدوجہد اور سماجی حقیقت کو افسانے کی صنف میں بے باکی سے پیش کرنے والی قلمکار۔</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-block-start:2rem;">
+        <a href={`${base}contact/`} class="btn btn--primary">
+          اپنی کتاب شائع کروائیں
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

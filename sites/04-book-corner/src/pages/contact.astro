@@ -1,0 +1,141 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title="رابطہ" currentPage="contact"
+  description="بک کارنر سے رابطہ کریں — جہلم، پاکستان">
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>رابطہ کریں</h1>
+    <p>ہم آپ کی خدمت کے لیے حاضر ہیں</p>
+  </div>
+
+  <!-- ── Contact Grid ───────────────────────────────── -->
+  <div class="contact-grid">
+
+    <!-- Right (RTL: first column): Contact details -->
+    <div>
+      <h2 style="margin-bottom:1.5rem;">معلوماتِ رابطہ</h2>
+
+      <div class="contact-item">
+        <span class="contact-item__icon">📍</span>
+        <div>
+          <div class="contact-item__label">پتہ</div>
+          <div class="contact-item__value">
+            مین بازار، جہلم<br />
+            پنجاب، پاکستان
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-item__icon">📞</span>
+        <div>
+          <div class="contact-item__label">فون</div>
+          <div class="contact-item__value">
+            <a href="tel:xxx-xxxxxxx">xxx-xxxxxxx</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-item__icon">📧</span>
+        <div>
+          <div class="contact-item__label">ای میل</div>
+          <div class="contact-item__value">
+            <a href="mailto:info@bookcorner.example.pk">info@bookcorner.example.pk</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-item__icon">🕐</span>
+        <div>
+          <div class="contact-item__label">اوقاتِ کار</div>
+          <div class="contact-item__value">
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <td>پیر — جمعہ</td>
+                  <td>صبح ۹ بجے — رات ۸ بجے</td>
+                </tr>
+                <tr>
+                  <td>ہفتہ</td>
+                  <td>صبح ۱۰ بجے — شام ۶ بجے</td>
+                </tr>
+                <tr>
+                  <td>اتوار</td>
+                  <td>دوپہر ۱۲ بجے — شام ۵ بجے</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left (RTL: second column): Map + order note -->
+    <div>
+      <h2 style="margin-bottom:1.5rem;">ہم تک کیسے پہنچیں</h2>
+
+      <!-- Map placeholder -->
+      <div style="
+        background:var(--color-accent);
+        border:2px dashed var(--color-border);
+        border-radius:8px;
+        height:280px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        color:var(--color-text-muted);
+        font-size:0.9rem;
+        text-align:center;
+        padding:1rem;
+        margin-bottom:1.5rem;
+      ">
+        <div style="font-size:3rem; margin-bottom:0.75rem;">🗺️</div>
+        <p style="font-weight:600; color:var(--color-primary);">جہلم — مین بازار</p>
+        <p style="font-size:0.8rem; opacity:0.75; margin-top:0.5rem;">
+          گوگل نقشہ یہاں شامل کریں
+        </p>
+      </div>
+
+      <!-- Order info card -->
+      <div style="
+        background:#ffffff;
+        border-inline-start:4px solid var(--color-secondary);
+        padding:1.25rem 1.5rem;
+        border-radius:0 8px 8px 0;
+        border:1px solid var(--color-border);
+        box-shadow:0 2px 8px rgba(13,124,124,0.07);
+        margin-bottom:1rem;
+      ">
+        <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--color-primary);">📦 کتابوں کا آرڈر</h3>
+        <p style="font-size:0.875rem; color:var(--color-text-muted); margin:0; line-height:2;">
+          فون یا ای میل کے ذریعے آرڈر کریں۔ پاکستان کے ہر شہر میں ڈاک کے ذریعے
+          کتابیں بھیجی جاتی ہیں۔ تھوک خریداری پر خصوصی رعایت دستیاب ہے۔
+        </p>
+      </div>
+
+      <!-- Student discount card -->
+      <div style="
+        background:#ffffff;
+        border-inline-start:4px solid var(--color-primary);
+        padding:1.25rem 1.5rem;
+        border-radius:0 8px 8px 0;
+        border:1px solid var(--color-border);
+        box-shadow:0 2px 8px rgba(13,124,124,0.07);
+      ">
+        <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--color-primary);">🎓 طلباء کے لیے رعایت</h3>
+        <p style="font-size:0.875rem; color:var(--color-text-muted); margin:0; line-height:2;">
+          طلباء کارڈ کے ساتھ تمام کتابوں پر خصوصی رعایت۔ مزید معلومات کے لیے
+          ہم سے رابطہ کریں۔
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</SiteLayout>

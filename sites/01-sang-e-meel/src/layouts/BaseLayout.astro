@@ -1,0 +1,65 @@
+---
+/**
+ * BaseLayout.astro — Shared base layout for all Urdu Bazar publisher sites
+ *
+ * Props:
+ *   title       : Page <title> (Urdu string)
+ *   description : Meta description (Urdu string)
+ *   siteName    : Publisher name (used in OG tags)
+ *   themeClass  : CSS class applied to <body> for site-level theming
+ *   canonicalURL: Optional canonical URL
+ */
+interface Props {
+  title: string;
+  description: string;
+  siteName: string;
+  themeClass?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description,
+  siteName,
+  themeClass = '',
+  canonicalURL,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Primary Meta -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content={siteName} />
+
+  <!-- Canonical -->
+  {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+
+  <!-- Google Fonts: Noto Nastaliq Urdu, Gulzar, Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body class={themeClass}>
+  <slot />
+</body>
+</html>

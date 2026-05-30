@@ -1,0 +1,56 @@
+---
+/**
+ * BookCard.astro — Reusable book card component
+ *
+ * Props:
+ *   src    : Image path (e.g. /images/books/book-01.jpg)
+ *            If omitted, placeholder.svg is used automatically.
+ *   alt    : Image alt text (Urdu book title for accessibility)
+ *   title  : Urdu book title
+ *   author : Urdu author name
+ *   blurb  : Short Urdu description (1–2 lines)
+ *   badge  : Optional badge text (e.g. "نئی کتاب", "مقبول")
+ */
+interface Props {
+  src?: string;
+  alt?: string;
+  title: string;
+  author: string;
+  blurb?: string;
+  badge?: string;
+}
+
+const {
+  src,
+  alt,
+  title,
+  author,
+  blurb,
+  badge,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const imgSrc = src ? (src.startsWith('http') ? src : `${base}${src.replace(/^\//, '')}`) : `${base}placeholder.svg`;
+---
+
+<article class="book-card group">
+  <div class="book-card__cover-wrap">
+    {badge && (
+      <span class="book-card__badge">{badge}</span>
+    )}
+    <img
+      src={imgSrc}
+      alt={alt ?? title}
+      onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+      loading="lazy"
+      width="240"
+      height="336"
+      class="book-card__cover"
+    />
+  </div>
+  <div class="book-card__info">
+    <h3 class="book-card__title">{title}</h3>
+    <p class="book-card__author">{author}</p>
+    {blurb && <p class="book-card__blurb">{blurb}</p>}
+  </div>
+</article>

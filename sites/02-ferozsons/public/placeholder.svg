@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="336" viewBox="0 0 240 336">
+  <defs>
+    <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c8a96e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5e3c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#5c3d1e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5e3c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Book body -->
+  <rect width="240" height="336" rx="4" ry="4" fill="url(#coverGrad)" />
+
+  <!-- Spine shadow on the right (RTL: spine is on right) -->
+  <rect x="210" y="0" width="30" height="336" rx="0" ry="0" fill="url(#spineGrad)" opacity="0.8" />
+
+  <!-- Decorative border frame -->
+  <rect x="10" y="10" width="190" height="316" rx="2" ry="2"
+        fill="none" stroke="#f5e6c8" stroke-width="1.5" opacity="0.6" />
+  <rect x="14" y="14" width="182" height="308" rx="2" ry="2"
+        fill="none" stroke="#f5e6c8" stroke-width="0.75" opacity="0.4" />
+
+  <!-- Decorative corner ornaments -->
+  <!-- Top-right -->
+  <path d="M 18 18 L 38 18 L 38 20 L 20 20 L 20 38 L 18 38 Z" fill="#f5e6c8" opacity="0.5"/>
+  <!-- Top-left (before spine) -->
+  <path d="M 192 18 L 172 18 L 172 20 L 190 20 L 190 38 L 192 38 Z" fill="#f5e6c8" opacity="0.5"/>
+  <!-- Bottom-right -->
+  <path d="M 18 318 L 38 318 L 38 316 L 20 316 L 20 298 L 18 298 Z" fill="#f5e6c8" opacity="0.5"/>
+  <!-- Bottom-left -->
+  <path d="M 192 318 L 172 318 L 172 316 L 190 316 L 190 298 L 192 298 Z" fill="#f5e6c8" opacity="0.5"/>
+
+  <!-- Central decorative motif: simple geometric pattern -->
+  <g transform="translate(105, 145)" opacity="0.4">
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#f5e6c8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#f5e6c8" stroke-width="1"/>
+    <circle cx="0" cy="0" r="5"  fill="#f5e6c8"/>
+    <!-- 8-point star outline -->
+    <polygon points="0,-22 5,-5 22,0 5,5 0,22 -5,5 -22,0 -5,-5"
+             fill="none" stroke="#f5e6c8" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- Urdu placeholder text: "کتاب کا سرورق" (Book Cover) -->
+  <text
+    x="105"
+    y="232"
+    text-anchor="middle"
+    font-family="'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif"
+    font-size="15"
+    fill="#f5e6c8"
+    opacity="0.8"
+    direction="rtl"
+  >کتاب کا سرورق</text>
+
+  <!-- Sub-text: "تصویر یہاں رکھیں" (Place image here) -->
+  <text
+    x="105"
+    y="258"
+    text-anchor="middle"
+    font-family="'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif"
+    font-size="11"
+    fill="#f5e6c8"
+    opacity="0.5"
+    direction="rtl"
+  >تصویر یہاں رکھیں</text>
+
+  <!-- Spine text (vertical, rotated) -->
+  <text
+    x="225"
+    y="168"
+    text-anchor="middle"
+    font-family="'Noto Nastaliq Urdu', serif"
+    font-size="11"
+    fill="#f5e6c8"
+    opacity="0.6"
+    transform="rotate(90, 225, 168)"
+    direction="rtl"
+  >کتاب</text>
+</svg>

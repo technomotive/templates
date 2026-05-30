@@ -1,0 +1,51 @@
+---
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPage?: 'home' | 'about' | 'catalog' | 'contact';
+}
+
+const {
+  title,
+  description = 'علم و عرفان پبلشرز — اردو بازار لاہور کا معروف دینی و علمی کتب خانہ۔ تفسیر، حدیث، اسلامی تاریخ، فقہ اور تصوف کی بہترین کتابیں',
+  currentPage = 'home',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{title} | علم و عرفان پبلشرز</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content="علم و عرفان پبلشرز" />
+  <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}placeholder.svg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <NavBar siteName="علم و عرفان پبلشرز" currentPage={currentPage} />
+  <main>
+    <slot />
+  </main>
+  <Footer
+    siteName="علم و عرفان پبلشرز"
+    foundedYear="۱۹۷۲ء"
+    address="اردو بازار، لاہور، پنجاب، پاکستان"
+    phone="xxx-xxxxxxx"
+    email="info@ilmoirfan.example.pk"
+  />
+</body>
+</html>

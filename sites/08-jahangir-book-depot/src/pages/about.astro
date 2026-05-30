@@ -1,0 +1,180 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  {
+    year: '۱۹۲۵',
+    title: 'جہانگیر بک ڈپو کا قیام',
+    desc: 'لاہور کے تاریخی اردو بازار میں ایک چھوٹی سی دکان سے آغاز — علم کی روشنی پھیلانے کا عزم۔',
+  },
+  {
+    year: '۱۹۳۵',
+    title: 'درسی کتب کی اشاعت',
+    desc: 'اسکول اور کالج کی نصابی کتابوں کی اشاعت کا باقاعدہ آغاز — پنجاب بھر میں ناموری۔',
+  },
+  {
+    year: '۱۹۴۷',
+    title: 'قیام پاکستان کے بعد',
+    desc: 'پاکستان کی تشکیل کے بعد اردو نصاب کی ضرورت پوری کرنے میں پیش پیش — ملک بھر میں ترسیل۔',
+  },
+  {
+    year: '۱۹۶۰',
+    title: 'وسعت اور توسیع',
+    desc: 'نئی عمارت اور بڑے گودام کا قیام — ہزاروں اقسام کی کتابیں ایک چھت تلے۔',
+  },
+  {
+    year: '۱۹۷۵',
+    title: 'پچاس سال کا جشن',
+    desc: 'نصف صدی کی خدمت کا جشن — اس موقع پر اردو لغت اور حوالہ جاتی کتب کا خصوصی سلسلہ شروع۔',
+  },
+  {
+    year: '۱۹۹۰',
+    title: 'انسائیکلوپیڈیا سیریز',
+    desc: 'بچوں اور نوجوانوں کے لیے اردو انسائیکلوپیڈیا کی اشاعت — علمی ورثے کی نئی پیش کش۔',
+  },
+  {
+    year: '۲۰۰۰',
+    title: 'ڈیجیٹل دور میں قدم',
+    desc: 'کمپیوٹر سائنس اور آئی ٹی کی کتابوں کی اشاعت — نئے دور کی تعلیمی ضروریات کا احاطہ۔',
+  },
+  {
+    year: '۲۰۲۵',
+    title: 'سو سالہ جشن',
+    desc: 'ایک صدی کی بے مثال خدمت — تین نسلوں کا علمی ساتھی، اردو بازار کا روشن چراغ۔',
+  },
+];
+
+const values = [
+  {
+    icon: '📖',
+    title: 'تعلیمی خدمت',
+    desc: 'ہر طالب علم کو معیاری اور مستند کتابیں فراہم کرنا ہمارا بنیادی مقصد ہے۔',
+  },
+  {
+    icon: '🎯',
+    title: 'نصاب کی مطابقت',
+    desc: 'ہماری تمام درسی کتابیں پنجاب نصاب بورڈ اور وفاقی نصاب کے عین مطابق ہوتی ہیں۔',
+  },
+  {
+    icon: '🏆',
+    title: 'اعلیٰ معیار',
+    desc: 'پرنٹنگ کا معیار، کاغذ کی کوالٹی اور مواد کی درستگی — ہر چیز میں کوئی سمجھوتہ نہیں۔',
+  },
+  {
+    icon: '🤝',
+    title: 'طلبہ دوست',
+    desc: 'مناسب قیمت، آسان دستیابی اور مددگار عملہ — طلبہ اور والدین کے لیے بہترین تجربہ۔',
+  },
+];
+---
+
+<SiteLayout
+  title="ہمارے بارے میں — جہانگیر بک ڈپو"
+  description="جہانگیر بک ڈپو کی ایک صدی کا سفر — ۱۹۲۵ سے آج تک اردو بازار لاہور میں علم کی خدمت۔"
+  currentPage="about"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">ہمارے بارے میں</h1>
+      <p class="page-banner__desc">
+        جہانگیر بک ڈپو — ایک صدی سے زیادہ علم و ادب کی خدمت میں مصروف
+      </p>
+    </div>
+  </div>
+
+  <!-- About Lead -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:800px; margin-inline:auto;">
+        <p class="about-lead">
+          جہانگیر بک ڈپو ۱۹۲۵ء میں لاہور کے تاریخی اردو بازار میں قائم ہوا — اور آج ایک صدی سے زیادہ عرصے بعد بھی یہ ادارہ علم کی روشنی پھیلانے میں مصروف ہے۔
+        </p>
+        <p style="color:var(--color-text); line-height:2; margin-block-end:1.5rem;">
+          ہم نے پاکستان کی تین نسلوں کو درسی کتابیں، حوالہ جاتی مواد، اردو لغات اور انسائیکلوپیڈیا فراہم کیے ہیں۔ پرائمری اسکول سے لے کر یونیورسٹی تک — ہر سطح کی تعلیم کے لیے ضروری کتابیں جہانگیر بک ڈپو میں دستیاب ہیں۔
+        </p>
+        <p style="color:var(--color-text); line-height:2; margin-block-end:0;">
+          ہمارا ادارہ صرف کتابیں فروخت نہیں کرتا — ہم ایک تعلیمی ورثے کے امین ہیں۔ اردو زبان کی ترویج، درست اور معیاری نصابی مواد کی فراہمی، اور علم کو عام کرنا ہماری ذمہ داری ہے جسے ہم پورے اخلاص سے نبھاتے ہیں۔
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۰۰+</span>
+        <span class="stats-strip__label">سال کا تجربہ</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰۰۰+</span>
+        <span class="stats-strip__label">کتابیں دستیاب</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۳۰+</span>
+        <span class="stats-strip__label">مضامین</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۳</span>
+        <span class="stats-strip__label">نسلوں کا ساتھی</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Values -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">ہماری اقدار</span>
+        <h2 class="section-heading__title">جن اصولوں پر ہم قائم ہیں</h2>
+      </div>
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <span class="value-card__icon">{v.icon}</span>
+            <div class="value-card__title">{v.title}</div>
+            <p class="value-card__desc">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">ہمارا سفر</span>
+        <h2 class="section-heading__title">ایک صدی کے سنگ میل</h2>
+        <p class="section-heading__desc">
+          ۱۹۲۵ سے آج تک — ہر دہائی ایک نئی کامیابی، ہر سال علم کی نئی روشنی
+        </p>
+      </div>
+      <div class="milestones">
+        {milestones.map(m => (
+          <div class="milestone-card">
+            <div class="milestone-card__year">{m.year}</div>
+            <div class="milestone-card__title">{m.title}</div>
+            <p class="milestone-card__desc">{m.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission CTA -->
+  <div class="promo-banner">
+    <div class="container">
+      <h2 class="promo-banner__title">ہمارا مشن جاری ہے</h2>
+      <p class="promo-banner__desc">
+        نئی نسل کو بہترین کتابیں، بہترین تعلیم — جہانگیر بک ڈپو ہمیشہ آپ کے ساتھ
+      </p>
+      <a href={`${base}catalog/`} class="btn btn--red">
+        ہماری کتابیں دیکھیں
+      </a>
+    </div>
+  </div>
+</SiteLayout>

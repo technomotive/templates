@@ -1,0 +1,58 @@
+---
+/**
+ * NavBar.astro — Shared RTL navigation bar
+ *
+ * Props:
+ *   siteName   : Publisher name (displayed as logo/wordmark)
+ *   currentPage: One of 'home' | 'about' | 'catalog' | 'contact'
+ *   base       : Base URL for links (from astro.config.mjs base)
+ */
+interface Props {
+  siteName: string;
+  currentPage?: 'home' | 'about' | 'catalog' | 'contact';
+}
+
+const { siteName, currentPage = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const navLinks = [
+  { href: `${base}`,           label: 'صفحہ اول',       key: 'home'    },
+  { href: `${base}about/`,     label: 'ہمارے بارے میں', key: 'about'   },
+  { href: `${base}catalog/`,   label: 'ہماری کتابیں',   key: 'catalog' },
+  { href: `${base}contact/`,   label: 'رابطہ',           key: 'contact' },
+];
+---
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <!-- Logo / Site Name -->
+    <a href={`${base}`} class="navbar__logo">
+      {siteName}
+    </a>
+
+    <!-- Mobile menu toggle (CSS-only using checkbox hack) -->
+    <input type="checkbox" id="nav-toggle" class="navbar__toggle-input" aria-hidden="true" />
+    <label for="nav-toggle" class="navbar__toggle-label" aria-label="مینو کھولیں">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <!-- Navigation links -->
+    <nav class="navbar__nav" aria-label="مرکزی مینو">
+      <ul class="navbar__list" role="list">
+        {navLinks.map(link => (
+          <li class="navbar__item">
+            <a
+              href={link.href}
+              class={`navbar__link ${currentPage === link.key ? 'navbar__link--active' : ''}`}
+              aria-current={currentPage === link.key ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

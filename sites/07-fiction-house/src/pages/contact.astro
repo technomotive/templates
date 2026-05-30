@@ -1,0 +1,203 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="رابطہ کریں — فکشن ہاؤس"
+  description="فکشن ہاؤس سے رابطہ کریں — کتابوں کے آرڈر، اشاعت کی درخواست اور تراجم کے لیے۔"
+  currentPage="contact"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">رابطہ کریں</h1>
+      <p class="page-banner__desc">
+        سوال، آرڈر یا اشتراک — ہم آپ کی خدمت کے لیے حاضر ہیں
+      </p>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div>
+          <h2 style="font-size:1.5rem; color:var(--color-secondary); margin-block-end:1.5rem;">
+            ہم سے ملیں
+          </h2>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📍</span>
+            <div>
+              <p class="contact-info__label">پتہ</p>
+              <p class="contact-info__value">
+                فکشن ہاؤس پبلی کیشنز<br />
+                ۱۲، اردو بازار، مزنگ روڈ<br />
+                لاہور — ۵۴۰۰۰، پاکستان
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📞</span>
+            <div>
+              <p class="contact-info__label">فون</p>
+              <p class="contact-info__value">
+                <a href="tel:+924235550000">+92-42-3555-0000</a><br />
+                <a href="tel:+923001234567">+92-300-1234567</a> (موبائل)
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">✉️</span>
+            <div>
+              <p class="contact-info__label">ای-میل</p>
+              <p class="contact-info__value">
+                <a href="mailto:info@fictionhouse.pk">info@fictionhouse.pk</a><br />
+                <a href="mailto:orders@fictionhouse.pk">orders@fictionhouse.pk</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">🕐</span>
+            <div>
+              <p class="contact-info__label">دفتری اوقات</p>
+              <p class="contact-info__value">
+                پیر تا ہفتہ: صبح ۹ بجے تا شام ۶ بجے<br />
+                اتوار: بند
+              </p>
+            </div>
+          </div>
+
+          <!-- Departments -->
+          <div
+            style="background:var(--color-surface); border:1px solid var(--color-border); border-inline-start:3px solid var(--color-secondary); border-radius:6px; padding:1.25rem 1.5rem; margin-block-start:0.5rem;"
+          >
+            <h3 style="font-size:1rem; color:var(--color-secondary); margin-block-end:0.875rem;">
+              شعبہ جات
+            </h3>
+            <div style="display:flex; flex-direction:column; gap:0.625rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-block-end:1px solid var(--color-border); padding-block-end:0.5rem;">
+                <span style="color:var(--color-text-muted); font-size:0.9rem;">اشاعت و ترمیم</span>
+                <a href="mailto:publish@fictionhouse.pk" style="font-size:0.85rem; color:var(--color-secondary);">publish@fictionhouse.pk</a>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-block-end:1px solid var(--color-border); padding-block-end:0.5rem;">
+                <span style="color:var(--color-text-muted); font-size:0.9rem;">تراجم</span>
+                <a href="mailto:translate@fictionhouse.pk" style="font-size:0.85rem; color:var(--color-secondary);">translate@fictionhouse.pk</a>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="color:var(--color-text-muted); font-size:0.9rem;">تھوک آرڈر</span>
+                <a href="mailto:wholesale@fictionhouse.pk" style="font-size:0.85rem; color:var(--color-secondary);">wholesale@fictionhouse.pk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div>
+          <div class="contact-form">
+            <h2 style="font-size:1.375rem; color:var(--color-secondary); margin-block-end:1.5rem;">
+              پیغام بھیجیں
+            </h2>
+            <form action="#" method="POST" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="name">آپ کا نام</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="مثلاً: محمد علی"
+                  required
+                  dir="rtl"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">ای-میل پتہ</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="example@email.com"
+                  required
+                  dir="ltr"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">فون نمبر</label>
+                <input
+                  class="form-input"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+92-3XX-XXXXXXX"
+                  dir="ltr"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">موضوع</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="مثلاً: کتاب کا آرڈر / اشاعت کی درخواست"
+                  dir="rtl"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">پیغام</label>
+                <textarea
+                  class="form-textarea"
+                  id="message"
+                  name="message"
+                  placeholder="اپنا پیغام یہاں لکھیں…"
+                  required
+                  dir="rtl"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn--primary"
+                style="width:100%; justify-content:center;"
+              >
+                پیغام بھیجیں
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submission / Author CTA -->
+  <section class="section section--alt">
+    <div class="container">
+      <div style="max-width:700px; margin-inline:auto; text-align:center;">
+        <span class="section-heading__label" style="display:inline-block; margin-block-end:1rem;">نئے مصنفین</span>
+        <h2 style="font-size:clamp(1.5rem,4vw,2rem); color:var(--color-secondary); margin-block-end:1rem;">
+          اپنا مسودہ بھیجیں
+        </h2>
+        <p style="color:#cccccc; line-height:2; margin-block-end:1.5rem;">
+          فکشن ہاؤس نئے لکھنے والوں کی حوصلہ افزائی کرتا ہے۔ اگر آپ کے پاس کوئی ناول، افسانہ یا ترجمہ ہے تو ہمیں بھیجیں — ہماری ادبی کمیٹی ہر مسودے کا جائزہ لیتی ہے۔
+        </p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="mailto:submissions@fictionhouse.pk" class="btn btn--primary">مسودہ بھیجیں</a>
+          <a href={`${base}about/`} class="btn btn--outline">ہمارے بارے میں جانیں</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

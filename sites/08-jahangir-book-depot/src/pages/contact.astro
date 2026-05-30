@@ -1,0 +1,204 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<SiteLayout
+  title="رابطہ کریں — جہانگیر بک ڈپو"
+  description="جہانگیر بک ڈپو سے رابطہ کریں — کتابوں کی دستیابی، آرڈر اور دیگر معلومات کے لیے۔"
+  currentPage="contact"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">رابطہ کریں</h1>
+      <p class="page-banner__desc">
+        کتابوں کی دستیابی، تھوک آرڈر، یا کسی بھی معلومات کے لیے ہم سے رابطہ کریں
+      </p>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div>
+          <h2 style="color:var(--color-primary); font-size:1.5rem; margin-block-end:1.75rem;">
+            رابطے کی معلومات
+          </h2>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📍</span>
+            <div>
+              <p class="contact-info__label">پتہ</p>
+              <p class="contact-info__value">
+                جہانگیر بک ڈپو<br />
+                اردو بازار، مال روڈ کے قریب<br />
+                لاہور — ۵۴۰۰۰، پاکستان
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📞</span>
+            <div>
+              <p class="contact-info__label">فون</p>
+              <p class="contact-info__value">
+                <a href="tel:+924237220000">+92-42-3722-0000</a><br />
+                <a href="tel:+924237220001">+92-42-3722-0001</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">✉️</span>
+            <div>
+              <p class="contact-info__label">ای میل</p>
+              <p class="contact-info__value">
+                <a href="mailto:info@jahangirbooks.pk">info@jahangirbooks.pk</a><br />
+                <a href="mailto:orders@jahangirbooks.pk">orders@jahangirbooks.pk</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">🕐</span>
+            <div>
+              <p class="contact-info__label">کاروباری اوقات</p>
+              <p class="contact-info__value">
+                پیر تا ہفتہ: صبح ۹ بجے — شام ۷ بجے<br />
+                اتوار: بند
+              </p>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div style="
+            margin-block-start: 1.5rem;
+            background-color: var(--color-accent);
+            border: 1px solid var(--color-border);
+            border-block-start: 3px solid var(--color-primary);
+            border-radius: 4px;
+            padding: 2rem;
+            text-align: center;
+          ">
+            <p style="color:var(--color-text-muted); font-size:0.95rem; margin:0; line-height:2;">
+              🗺️ اردو بازار، لاہور<br />
+              <span style="font-size:0.85rem;">مال روڈ سے اردو بازار میں داخل ہوں — جہانگیر بک ڈپو دائیں طرف ہے</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div>
+          <h2 style="color:var(--color-primary); font-size:1.5rem; margin-block-end:1.75rem;">
+            پیغام بھیجیں
+          </h2>
+          <form class="contact-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="name">آپ کا نام</label>
+              <input
+                class="form-input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="مثلاً: محمد علی"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">فون نمبر</label>
+              <input
+                class="form-input"
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="مثلاً: 0300-0000000"
+                autocomplete="tel"
+                dir="ltr"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">ای میل (اختیاری)</label>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                autocomplete="email"
+                dir="ltr"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">موضوع</label>
+              <input
+                class="form-input"
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="مثلاً: کتاب کی دستیابی کے بارے میں"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">آپ کا پیغام</label>
+              <textarea
+                class="form-textarea"
+                id="message"
+                name="message"
+                placeholder="اپنا پیغام یہاں لکھیں..."
+                rows="5"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width:100%;">
+              پیغام بھیجیں
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale Section -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">تھوک خریداری</span>
+        <h2 class="section-heading__title">اسکولوں اور اداروں کے لیے</h2>
+        <p class="section-heading__desc">
+          اسکول، کالج، مدارس اور تعلیمی اداروں کے لیے تھوک کتب فراہمی کا خصوصی انتظام
+        </p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem;">
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">🏫 اسکول پیکج</div>
+          <div class="milestone-card__title">جماعت وار مکمل سیٹ</div>
+          <p class="milestone-card__desc">ہر جماعت کی تمام نصابی کتابوں کا مکمل سیٹ — خصوصی رعایتی قیمت پر۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">📦 بلک آرڈر</div>
+          <div class="milestone-card__title">بڑی مقدار میں آرڈر</div>
+          <p class="milestone-card__desc">سو یا اس سے زیادہ نسخوں کے آرڈر پر خصوصی چھوٹ — فوری ترسیل کی سہولت۔</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-card__year" style="font-size:1.125rem;">🚚 ترسیل</div>
+          <div class="milestone-card__title">پاکستان بھر میں ترسیل</div>
+          <p class="milestone-card__desc">لاہور سمیت پاکستان کے تمام شہروں میں کتابوں کی ترسیل کی سہولت۔</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-block-start:2rem;">
+        <a href="mailto:orders@jahangirbooks.pk" class="btn btn--red">
+          تھوک آرڈر کے لیے ای میل کریں
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

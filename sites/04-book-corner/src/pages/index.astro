@@ -1,0 +1,197 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    src: `${OL}/9358664-L.jpg`,
+    title: 'عمران خان — میری کہانی',
+    author: 'عمران خان',
+    blurb: 'پاکستان کے سابق وزیرِ اعظم کی سوانح عمری — کرکٹ سے سیاست تک',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/13512099-L.jpg`,
+    title: 'میں ملالہ ہوں',
+    author: 'ملالہ یوسف زئی',
+    blurb: 'نوبل انعام یافتہ کی متاثر کن کہانی — تعلیم کی راہ میں قربانی',
+    badge: 'نئی آمد',
+  },
+  {
+    src: `${OL}/9255229-L.jpg`,
+    title: 'اٹامک ہیبٹس',
+    author: 'جیمز کلیئر',
+    blurb: 'خود کو بہتر بنانے کا آسان اور مؤثر طریقہ — اردو ترجمہ',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/11279169-L.jpg`,
+    title: 'سات عادتیں',
+    author: 'اسٹیفن کووے',
+    blurb: 'انتہائی کامیاب لوگوں کی سات عادتیں — اردو ترجمہ',
+    badge: 'بہترین فروش',
+  },
+];
+---
+
+<SiteLayout title="صفحہ اول" currentPage="home">
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__inner">
+      <span class="hero__tag">جہلم کا معروف کتب خانہ — قائم ۲۰۱۰ء</span>
+      <h1 class="hero__title">بک کارنر</h1>
+      <p class="hero__tagline">جدید کتابیں، جدید خیالات — آپ کی پسندیدہ جگہ</p>
+
+      <!-- Static search bar hint -->
+      <div class="hero__search">
+        <input
+          type="text"
+          class="hero__search-input"
+          placeholder="کتاب کا نام تلاش کریں..."
+          readonly
+          aria-label="کتاب تلاش کریں"
+        />
+        <button class="hero__search-btn" type="button">تلاش کریں</button>
+      </div>
+
+      <a href={`${base}catalog/`} class="hero__cta">تمام کتابیں دیکھیں</a>
+    </div>
+  </section>
+
+  <!-- ── Category Badges ────────────────────────────────── -->
+  <div style="background:#ffffff; padding:1.5rem 1.5rem 0; border-bottom:1px solid var(--color-border);">
+    <div style="max-width:1200px; margin:0 auto; text-align:center; padding-bottom:1.25rem;">
+      <a href={`${base}catalog/`} class="category-badge">سوانح عمریاں</a>
+      <a href={`${base}catalog/`} class="category-badge">خود ترقیاتی</a>
+      <a href={`${base}catalog/`} class="category-badge">موجودہ حالات</a>
+      <a href={`${base}catalog/`} class="category-badge">مقبول فکشن</a>
+      <a href={`${base}catalog/`} class="category-badge">یادداشتیں</a>
+      <a href={`${base}catalog/`} class="category-badge">اردو ادب</a>
+    </div>
+  </div>
+
+  <!-- ── Featured Books ─────────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">نئی آمد — مقبول ترین کتابیں</h2>
+      <p class="section__subheading">اس ہفتے کی سب سے زیادہ فروخت ہونے والی کتابیں</p>
+      <div class="book-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            src={book.src}
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge || undefined}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href={`${base}catalog/`} class="btn-primary">پوری فہرست دیکھیں</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Features / Services ────────────────────────────── -->
+  <section class="section">
+    <h2 class="section__heading">ہماری خدمات</h2>
+    <p class="section__subheading">بک کارنر میں آپ کا کیوں خیرمقدم ہے</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:2rem;">
+      <div class="feature-card">
+        <div class="feature-card__icon">📚</div>
+        <div class="feature-card__title">وسیع ذخیرہ</div>
+        <p class="feature-card__text">تین ہزار سے زائد جدید عنوانات — سوانح سے فکشن تک</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">🚚</div>
+        <div class="feature-card__title">ملک بھر ڈاک</div>
+        <p class="feature-card__text">پاکستان کے ہر شہر میں ڈاک کے ذریعے کتابیں بھیجیں</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">💡</div>
+        <div class="feature-card__title">ماہرانہ مشورہ</div>
+        <p class="feature-card__text">ہمارے تجربہ کار عملے سے پڑھنے کی سفارش لیں</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">🏷️</div>
+        <div class="feature-card__title">مناسب قیمتیں</div>
+        <p class="feature-card__text">تمام کتابیں بازار قیمت پر — طلباء کے لیے خصوصی رعایت</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About Teaser ───────────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <div class="about-teaser">
+        <div class="about-teaser__text">
+          <h2>بک کارنر کے بارے میں</h2>
+          <p>
+            بک کارنر ۲۰۱۰ء میں جہلم میں قائم ہوئی۔ ہم جدید دور کے قارئین کو
+            بہترین بین الاقوامی کتابوں کے اردو تراجم اور پاکستانی مصنفین کی
+            تازہ ترین کتابیں فراہم کرتے ہیں۔
+          </p>
+          <p>
+            سوانح عمریاں، خود ترقیاتی کتابیں، موجودہ حالات، مقبول فکشن —
+            ہر موضوع پر بہترین انتخاب ہمارے پاس دستیاب ہے۔
+          </p>
+          <a href={`${base}about/`} class="about-teaser__link">مزید جانیں</a>
+        </div>
+        <div class="about-teaser__visual">
+          <!-- Decorative SVG — modern teal geometric -->
+          <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="10" y="10" width="240" height="240" rx="12" stroke="#a8d8d8" stroke-width="1.5" opacity="0.5"/>
+            <rect x="30" y="30" width="200" height="200" rx="8" fill="#e8f7f7" opacity="0.8"/>
+            <!-- Book stack illustration -->
+            <rect x="60" y="160" width="140" height="20" rx="4" fill="#0d7c7c" opacity="0.7"/>
+            <rect x="70" y="138" width="120" height="22" rx="4" fill="#0d7c7c" opacity="0.55"/>
+            <rect x="80" y="118" width="100" height="20" rx="4" fill="#f0a500" opacity="0.7"/>
+            <rect x="75" y="98" width="110" height="20" rx="4" fill="#0d7c7c" opacity="0.45"/>
+            <rect x="85" y="78" width="90" height="20" rx="4" fill="#f0a500" opacity="0.55"/>
+            <!-- Open book at top -->
+            <path d="M 90 65 Q 130 55 170 65 L 170 80 Q 130 70 90 80 Z" fill="#0d7c7c" opacity="0.3"/>
+            <!-- Star sparkles -->
+            <circle cx="50" cy="50" r="4" fill="#f0a500" opacity="0.6"/>
+            <circle cx="210" cy="50" r="3" fill="#f0a500" opacity="0.5"/>
+            <circle cx="210" cy="210" r="4" fill="#0d7c7c" opacity="0.4"/>
+            <circle cx="50" cy="210" r="3" fill="#f0a500" opacity="0.45"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Stats Banner ───────────────────────────────────── -->
+  <div class="stats-banner">
+    <div class="stats-banner__inner">
+      <div>
+        <div class="stats-banner__number">۱۵+</div>
+        <div class="stats-banner__label">سال کا تجربہ</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۳۰۰۰+</div>
+        <div class="stats-banner__label">کتابوں کا ذخیرہ</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۵۰+</div>
+        <div class="stats-banner__label">جدید ناشرین</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۱۰۰۰+</div>
+        <div class="stats-banner__label">مطمئن گاہک</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Newsletter / CTA ───────────────────────────────── -->
+  <section class="section" style="text-align:center;">
+    <h2 class="section__heading">نئی کتابوں کی اطلاع پائیں</h2>
+    <p class="section__subheading">ہر ہفتے نئی کتابوں کی سفارشات اپنے فون پر پائیں</p>
+    <a href={`${base}contact/`} class="btn-secondary">رابطہ کریں</a>
+  </section>
+
+</SiteLayout>

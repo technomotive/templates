@@ -1,0 +1,65 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const OL = 'https://covers.openlibrary.org/b/id';
+const books = [
+  { src:`${OL}/598295-L.jpg`,   title:'آگ کا دریا',          author:'قرۃ العین حیدر',     blurb:'اردو ادب کا شاہکار ناول — تاریخ و ثقافت کا آئینہ',        badge:'مقبول'  },
+  { src:`${OL}/568646-L.jpg`,   title:'ٹرین ٹو پاکستان',     author:'خوشونت سنگھ',        blurb:'تقسیم کا درد — ایک لازوال داستان',                         badge:'کلاسک'  },
+  { src:`${OL}/12009459-L.jpg`, title:'بانگِ درا',            author:'علامہ اقبال',         blurb:'کلامِ اقبال کا پہلا اردو مجموعہ',                          badge:''       },
+  { src:`${OL}/13678893-L.jpg`, title:'منتخب ناول',           author:'مستنصر حسین تارڑ',   blurb:'سفرنامہ و ناول — محبت کی تلاش میں',                        badge:'نئی'    },
+  { src:`${OL}/8834922-L.jpg`,  title:'پردہ اٹھاؤ',           author:'اصمت چغتائی',        blurb:'افسانوی مجموعہ — بے باک سماجی حقیقت نگاری',               badge:'کلاسک'  },
+  { src:`${OL}/8671830-L.jpg`,  title:'راجہ گدھ',            author:'بانو قدسیہ',           blurb:'اردو ادب کا نفسیاتی شاہکار ناول',                          badge:'مقبول'  },
+  { src:`${OL}/4788413-L.jpg`,  title:'منتخب کلام',          author:'فیض احمد فیض',        blurb:'انقلابی شاعری کا بہترین انتخاب',                           badge:''       },
+  { src:`${OL}/12527882-L.jpg`, title:'بستی',                 author:'انتظار حسین',         blurb:'پاکستانی ناول کا سنگِ میل — ۱۹۷۹ء',                       badge:'کلاسک'  },
+  { src:`${OL}/12733695-L.jpg`, title:'لحاف',                 author:'اصمت چغتائی',         blurb:'سماجی حقیقت نگاری کا اعلیٰ نمونہ',                         badge:''       },
+  { src:`${OL}/10767091-L.jpg`, title:'جاویدنامہ',            author:'علامہ اقبال',         blurb:'فارسی شاعری کا عظیم شاہکار',                               badge:'نئی'    },
+  { src:`${OL}/6388067-L.jpg`,  title:'اردو شاعرات',          author:'امبرین صلاح الدین',   blurb:'خواتین کی اردو شاعری کا مطالعہ',                           badge:''       },
+  { src:`${OL}/12797151-L.jpg`, title:'پیرِ کامل',            author:'عمیرہ احمد',          blurb:'جدید اردو ناول — ایمان اور محبت کا سفر',                   badge:'مقبول'  },
+];
+---
+
+<SiteLayout title="ہماری کتابیں" currentPage="catalog"
+  description="سنگِ میل پبلیکیشنز کی مکمل کتابی فہرست — اردو ادب کا بہترین ذخیرہ">
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہماری کتابیں</h1>
+    <p>پانچ ہزار سے زائد عنوانات — اردو ادب کا جامع ذخیرہ</p>
+  </div>
+
+  <!-- ── Catalog ────────────────────────────────────── -->
+  <section class="section">
+    <div class="catalog-header-bar">
+      <h2 style="font-size:1.25rem; margin:0;">تمام کتابیں</h2>
+      <span class="catalog-count">{books.length} عنوانات دکھائے جا رہے ہیں</span>
+    </div>
+
+    <div class="book-grid">
+      {books.map(book => (
+        <BookCard
+          src={book.src}
+          title={book.title}
+          author={book.author}
+          blurb={book.blurb}
+          badge={book.badge || undefined}
+        />
+      ))}
+    </div>
+
+    <!-- Note for publisher -->
+    <div style="
+      margin-top:3rem;
+      padding:1.5rem;
+      border:1px dashed var(--color-border);
+      border-radius:4px;
+      text-align:center;
+      color:var(--color-text-muted);
+      font-size:0.875rem;
+    ">
+      <p>کتابوں کی تصاویر شامل کرنے کے لیے: <code>public/images/books/</code> فولڈر میں تصاویر رکھیں</p>
+      <p>نام: <code>book-01.jpg</code> تا <code>book-12.jpg</code></p>
+    </div>
+  </section>
+
+</SiteLayout>

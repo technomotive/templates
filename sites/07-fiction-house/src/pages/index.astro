@@ -1,0 +1,182 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    src: `${OL}/9255229-L.jpg`,
+    title: 'جنت کے پتے',
+    author: 'نمرہ احمد',
+    blurb: 'ایک جذباتی اور روحانی سفر جو دل کی گہرائیوں کو چھوتا ہے۔ نمرہ احمد کا شاہکار ناول۔',
+    badge: 'بیسٹ سیلر',
+  },
+  {
+    src: `${OL}/6515527-L.jpg`,
+    title: 'دا ونچی کوڈ',
+    author: 'ڈین براؤن — ترجمہ: احسن فاروق',
+    blurb: 'سازشوں، رازوں اور تھرلر کا بے مثال سفر۔ عالمی بیسٹ سیلر کا اردو ترجمہ۔',
+    badge: 'نئی',
+  },
+  {
+    src: `${OL}/11279169-L.jpg`,
+    title: 'خدا اور محبت',
+    author: 'ہاشم ندیم',
+    blurb: 'انسانی رشتوں اور ایمان کی کشمکش پر مبنی ایک بے مثال اردو ناول۔',
+    badge: 'بیسٹ سیلر',
+  },
+  {
+    src: `${OL}/11547405-L.jpg`,
+    title: 'اگر تم نہ ہوتے',
+    author: 'فرحت اشتیاق',
+    blurb: 'محبت اور قربانی کی ایک لازوال کہانی جو قاری کے دل میں گھر کر لیتی ہے۔',
+    badge: 'نئی',
+  },
+];
+---
+
+<SiteLayout
+  title="فکشن ہاؤس — مقبول اردو فکشن کا گھر"
+  description="فکشن ہاؤس — اردو تھرلر، رومانس، مسٹری اور بین الاقوامی بیسٹ سیلرز کے اردو تراجم کا سرکردہ اشاعتی ادارہ۔"
+  currentPage="home"
+>
+  <!-- ═══ HERO ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Pakistan's Bold Fiction Publisher</p>
+      <h1 class="hero__title">فکشن ہاؤس</h1>
+      <hr class="hero__divider" />
+      <p class="hero__subtitle">
+        اردو تھرلر، رومانس، مسٹری اور بین الاقوامی بیسٹ سیلرز کے اردو تراجم — جہاں کہانیاں زندہ ہوتی ہیں
+      </p>
+      <div class="hero__cta-group">
+        <a href={`${base}catalog/`} class="btn btn--primary">ہماری کتابیں دیکھیں</a>
+        <a href={`${base}about/`} class="btn btn--outline">ہمارے بارے میں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS STRIP ═══════════════════════════ -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰۰+</span>
+        <span class="stats-strip__label">شائع شدہ کتابیں</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۲۰+</span>
+        <span class="stats-strip__label">سال کا تجربہ</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۰۰+</span>
+        <span class="stats-strip__label">عالمی تراجم</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰+</span>
+        <span class="stats-strip__label">نامور مصنفین</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURED BOOKS ════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">منتخب کتابیں</span>
+        <h2 class="section-heading__title">اس ہفتے کے بیسٹ سیلرز</h2>
+        <p class="section-heading__desc">
+          ہماری مقبول ترین کتابیں جو قارئین کے دلوں میں اپنی جگہ بنا چکی ہیں
+        </p>
+      </div>
+      <div class="books-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            src={book.src}
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-block-start:2.5rem;">
+        <a href={`${base}catalog/`} class="btn btn--outline">تمام کتابیں دیکھیں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GENRES ════════════════════════════════ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">اصناف</span>
+        <h2 class="section-heading__title">ہر ذوق کے لیے</h2>
+        <p class="section-heading__desc">
+          تھرلر سے رومانس تک، مسٹری سے تاریخی فکشن تک — ہر قاری کے لیے کچھ نہ کچھ
+        </p>
+      </div>
+      <div class="genre-tags">
+        <span class="genre-tag">تھرلر</span>
+        <span class="genre-tag">رومانس</span>
+        <span class="genre-tag">مسٹری</span>
+        <span class="genre-tag">ایکشن</span>
+        <span class="genre-tag">تاریخی فکشن</span>
+        <span class="genre-tag">نفسیاتی ناول</span>
+        <span class="genre-tag">عالمی تراجم</span>
+        <span class="genre-tag">جاسوسی</span>
+        <span class="genre-tag">مذہبی فکشن</span>
+        <span class="genre-tag">سماجی ناول</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRANSLATORS HIGHLIGHT ════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">عالمی بیسٹ سیلرز اردو میں</span>
+        <h2 class="section-heading__title">دنیا کے شاہکار — آپ کی زبان میں</h2>
+        <p class="section-heading__desc">
+          ڈین براؤن، سِڈنی شیلڈن اور جیفری آرچر کے مشہور ناولوں کے معیاری اردو تراجم
+        </p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem;">
+        <div class="milestone-card" style="border-block-start-color:#f5c518;">
+          <div class="milestone-card__year" style="font-size:1.25rem;">ڈین براؤن</div>
+          <div class="milestone-card__title">دا ونچی کوڈ · اینجلز اینڈ ڈیمنز</div>
+          <p class="milestone-card__desc">دنیا کے سب سے مقبول تھرلر مصنف کی کتابیں اردو میں پڑھیں۔</p>
+        </div>
+        <div class="milestone-card" style="border-block-start-color:#f5c518;">
+          <div class="milestone-card__year" style="font-size:1.25rem;">سِڈنی شیلڈن</div>
+          <div class="milestone-card__title">اگر آنے والا کل · خون میں نہائی سڑک</div>
+          <p class="milestone-card__desc">سسپنس اور ڈراما کے بادشاہ کی کہانیاں اردو میں۔</p>
+        </div>
+        <div class="milestone-card" style="border-block-start-color:#f5c518;">
+          <div class="milestone-card__year" style="font-size:1.25rem;">جیفری آرچر</div>
+          <div class="milestone-card__title">جھوٹ کا پل · قیدی نمبر ۱۰۲۲</div>
+          <p class="milestone-card__desc">برطانیہ کے ماہر کہانی کار کی دلچسپ کہانیاں اردو قالب میں۔</p>
+        </div>
+        <div class="milestone-card" style="border-block-start-color:#f5c518;">
+          <div class="milestone-card__year" style="font-size:1.25rem;">اردو اصل</div>
+          <div class="milestone-card__title">نمرہ · فرحت · عمیرہ · ہاشم</div>
+          <p class="milestone-card__desc">پاکستان کے مقبول ترین اردو فکشن مصنفین کی تازہ کتابیں۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROMO BANNER ══════════════════════════ -->
+  <div class="promo-banner">
+    <div class="container">
+      <h2 class="promo-banner__title">نئی کتابوں کی خبر سب سے پہلے پائیں</h2>
+      <p class="promo-banner__desc">
+        فکشن ہاؤس نیوزلیٹر سے جڑیں اور نئی اشاعتوں، خصوصی پیشکشوں اور تقریبات کی اطلاع فوری پائیں
+      </p>
+      <a href={`${base}contact/`} class="btn" style="background:#0a0a0a; color:#f5c518; border-color:#0a0a0a;">
+        ابھی رجسٹر کریں
+      </a>
+    </div>
+  </div>
+</SiteLayout>

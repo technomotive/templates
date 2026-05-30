@@ -1,0 +1,78 @@
+---
+/**
+ * SiteLayout.astro — Self-contained layout for Jahangir Book Depot (جہانگیر بک ڈپو)
+ *
+ * Props:
+ *   title        : Page <title>
+ *   description  : Meta description
+ *   currentPage  : Active nav link key
+ *   canonicalURL : Optional canonical URL
+ */
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/theme.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPage?: 'home' | 'about' | 'catalog' | 'contact';
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description,
+  currentPage = 'home',
+  canonicalURL,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const siteName = 'جہانگیر بک ڈپو';
+---
+
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <!-- Primary Meta -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#8b1c1c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:site_name" content={siteName} />
+
+  <!-- Canonical -->
+  {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+
+  <!-- Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href={`${base}placeholder.svg`}
+  />
+
+  <!-- Google Fonts preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <NavBar siteName={siteName} currentPage={currentPage} />
+  <main>
+    <slot />
+  </main>
+  <Footer
+    siteName={siteName}
+    foundedYear="۱۹۲۵"
+    address="اردو بازار، مال روڈ کے قریب، لاہور — ۵۴۰۰۰، پاکستان"
+    phone="+92-42-3722-0000"
+    email="info@jahangirbooks.pk"
+  />
+</body>
+</html>

@@ -1,0 +1,192 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const books = [
+  {
+    title: 'اردو قاعدہ — جماعت اول',
+    author: 'جہانگیر بک ڈپو',
+    blurb: 'ابتدائی اردو حروف تہجی، اعراب اور بنیادی مہارتوں کی تدریس کے لیے مستند نصابی کتاب۔',
+    badge: 'ضروری',
+    src: `${OL}/1130518-L.jpg`,
+  },
+  {
+    title: 'اردو گرامر اور انشا',
+    author: 'پروفیسر انور سدید',
+    blurb: 'ہائی اسکول اور انٹرمیڈیٹ کے طلبہ کے لیے اردو قواعد، انشا پردازی اور ادب کی جامع کتاب۔',
+    badge: 'کلاسک',
+    src: `${OL}/10355209-L.jpg`,
+  },
+  {
+    title: 'پاکستان کا جغرافیہ',
+    author: 'پروفیسر رشید احمد',
+    blurb: 'ہائی اسکول اور کالج کے طلبہ کے لیے جامع اور مصور جغرافیہ کی کتاب، نقشوں سمیت۔',
+    badge: 'کلاسک',
+    src: `${OL}/568646-L.jpg`,
+  },
+  {
+    title: 'جامع اردو لغت',
+    author: 'ڈاکٹر فیروز الدین',
+    blurb: 'اردو زبان کی مستند اور جامع لغت — ہر طالب علم اور ادیب کے لیے ناگزیر۔',
+    badge: 'ضروری',
+    src: `${OL}/2103028-L.jpg`,
+  },
+  {
+    title: 'عام علم کا انسائیکلوپیڈیا',
+    author: 'مدیر: شفیع احمد',
+    blurb: 'بچوں اور نوجوانوں کے لیے اردو میں جامع عام علم کا ذخیرہ — سائنس، تاریخ، جغرافیہ اور فنون۔',
+    badge: 'کلاسک',
+    src: `${OL}/9358664-L.jpg`,
+  },
+  {
+    title: 'پاکستان کی تاریخ',
+    author: 'ڈاکٹر مبارک علی',
+    blurb: 'قیام پاکستان سے آج تک — ایک مستند، جامع اور مصدقہ تاریخی دستاویز طلبہ اور محققین کے لیے۔',
+    badge: 'ضروری',
+    src: `${OL}/13164927-L.jpg`,
+  },
+  {
+    title: 'بنیادی ریاضی — میٹرک',
+    author: 'پروفیسر ظہیر احمد',
+    blurb: 'میٹرک کے طلبہ کے لیے مرحلہ وار ریاضی کی تدریس — حل شدہ مثالوں اور مشقوں کے ساتھ۔',
+    badge: 'ضروری',
+    src: `${OL}/12009459-L.jpg`,
+  },
+  {
+    title: 'اردو اطلس — پاکستان اور دنیا',
+    author: 'جہانگیر بک ڈپو',
+    blurb: 'رنگین اور مفصل نقشوں کا مجموعہ — پاکستان اور عالمی جغرافیے کا مصور اطلس۔',
+    badge: 'نئی',
+    src: `${OL}/10767091-L.jpg`,
+  },
+  {
+    title: 'عربی انگریزی اردو لغت',
+    author: 'مولانا عبدالرشید نعمانی',
+    blurb: 'تین زبانوں کی جامع لغت — مدارس، اسکولوں اور عام قارئین کے لیے یکساں مفید۔',
+    badge: 'کلاسک',
+    src: `${OL}/13678893-L.jpg`,
+  },
+  {
+    title: 'سائنس کی دنیا — جماعت ہشتم',
+    author: 'ڈاکٹر نسرین اختر',
+    blurb: 'مڈل اسکول کے طلبہ کے لیے سائنس کا دلچسپ اور آسان تعارف — تجربات اور مثالوں کے ساتھ۔',
+    badge: 'ضروری',
+    src: `${OL}/12527882-L.jpg`,
+  },
+  {
+    title: 'اسلامی تاریخ — خلفائے راشدین',
+    author: 'پروفیسر طاہر القادری',
+    blurb: 'خلافت راشدہ کے دور کی مستند اور مفصل تاریخ — اسکول اور کالج دونوں سطحوں کے لیے۔',
+    badge: 'کلاسک',
+    src: `${OL}/4788413-L.jpg`,
+  },
+  {
+    title: 'انگریزی اردو جامع لغت',
+    author: 'فیروز اللغات ایڈیشن',
+    blurb: 'انگریزی سے اردو اور اردو سے انگریزی — تیس ہزار سے زیادہ الفاظ کی جامع لغت۔',
+    badge: 'ضروری',
+    src: `${OL}/8834922-L.jpg`,
+  },
+];
+
+const categories = [
+  'تمام کتابیں',
+  'نصابی کتب',
+  'لغات',
+  'انسائیکلوپیڈیا',
+  'تاریخ',
+  'سائنس',
+  'اردو ادب',
+];
+---
+
+<SiteLayout
+  title="ہماری کتابیں — جہانگیر بک ڈپو"
+  description="جہانگیر بک ڈپو کی مکمل کتابوں کی فہرست — درسی کتب، لغات، انسائیکلوپیڈیا، تاریخ، سائنس، اردو ادب اور مزید۔"
+  currentPage="catalog"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">ہماری کتابیں</h1>
+      <p class="page-banner__desc">
+        درسی کتب سے لے کر حوالہ جاتی کتب تک — ہر ضرورت کی کتاب یہاں موجود ہے
+      </p>
+    </div>
+  </div>
+
+  <!-- Catalog Section -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" role="list" aria-label="موضوع کے مطابق فلٹر">
+        {categories.map((cat, i) => (
+          <button
+            class={`filter-btn${i === 0 ? ' filter-btn--active' : ''}`}
+            type="button"
+            role="listitem"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Books Grid -->
+      <div class="books-grid">
+        {books.map(book => (
+          <BookCard
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge}
+            src={book.src}
+          />
+        ))}
+      </div>
+
+      <!-- Note -->
+      <div style="
+        margin-block-start: 3rem;
+        padding: 1.5rem;
+        background-color: var(--color-accent);
+        border: 1px solid var(--color-border);
+        border-inline-start: 4px solid var(--color-primary);
+        border-radius: 3px;
+        text-align: center;
+      ">
+        <p style="color:var(--color-text); margin:0; font-size:1rem; line-height:2;">
+          اوپر دکھائی گئی کتابوں کے علاوہ ہزاروں مزید کتابیں دستیاب ہیں۔
+          مکمل فہرست اور دستیابی کے لیے ہم سے براہ راست <a href={`${base}contact/`} style="color:var(--color-primary); font-weight:600;">رابطہ کریں</a>۔
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stationery Section -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">سٹیشنری</span>
+        <h2 class="section-heading__title">تعلیمی لوازمات</h2>
+        <p class="section-heading__desc">
+          کتابوں کے علاوہ اعلیٰ معیار کی سٹیشنری بھی دستیاب
+        </p>
+      </div>
+      <div class="subject-tags">
+        <span class="subject-tag">قلم اور پنسل</span>
+        <span class="subject-tag">کاپیاں اور رجسٹر</span>
+        <span class="subject-tag">رنگ اور برش</span>
+        <span class="subject-tag">ہائی لائٹر</span>
+        <span class="subject-tag">فائلیں اور بائنڈر</span>
+        <span class="subject-tag">ریاضی باکس</span>
+        <span class="subject-tag">ڈرافٹنگ سامان</span>
+        <span class="subject-tag">لیبارٹری سامان</span>
+        <span class="subject-tag">آرٹ سپلائیز</span>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

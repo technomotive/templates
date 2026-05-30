@@ -1,0 +1,184 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  {
+    year: '۲۰۰۵',
+    title: 'فکشن ہاؤس کا آغاز',
+    desc: 'لاہور کے اردو بازار میں ایک چھوٹے سے دفتر سے شروع ہوا — ارادہ تھا عوامی فکشن کو معیاری انداز میں پیش کرنا۔',
+  },
+  {
+    year: '۲۰۰۸',
+    title: 'پہلے بیسٹ سیلر',
+    desc: 'نمرہ احمد کا ناول "جنت کے پتے" ہماری پہلی بڑی کامیابی — ایک سال میں ۵۰ ہزار سے زیادہ نسخے فروخت۔',
+  },
+  {
+    year: '۲۰۱۱',
+    title: 'عالمی تراجم کا آغاز',
+    desc: 'ڈین براؤن کے "دا ونچی کوڈ" کا اردو ترجمہ — پاکستان میں عالمی بیسٹ سیلرز کے معیاری تراجم کا نیا دور۔',
+  },
+  {
+    year: '۲۰۱۴',
+    title: 'ڈیجیٹل شاخ کا قیام',
+    desc: 'ای-بکس اور آڈیو بکس کا سلسلہ شروع — اردو فکشن کو نئی نسل کے قارئین تک پہنچانے کا عزم۔',
+  },
+  {
+    year: '۲۰۱۷',
+    title: '۲۰۰ کتابوں کا سنگ میل',
+    desc: 'پانچ سو سے زائد مصنفین کے ساتھ معاہدے اور دو سو شائع شدہ کتابوں کے ساتھ قومی سطح پر پہچان۔',
+  },
+  {
+    year: '۲۰۲۱',
+    title: 'بین الاقوامی توسیع',
+    desc: 'برطانیہ، امریکا اور متحدہ عرب امارات میں ڈسٹری بیوشن — اردو فکشن کو عالمی قارئین تک پہنچانا۔',
+  },
+  {
+    year: '۲۰۲۳',
+    title: 'نئی کتابوں کا سیزن',
+    desc: 'ایک سال میں ۵۰ سے زیادہ نئی کتابیں — تھرلر، رومانس، مسٹری اور عالمی تراجم کا بھرپور سیزن۔',
+  },
+  {
+    year: '۲۰۲۵',
+    title: 'بیس سالہ جشن',
+    desc: 'دو دہائیوں کا سفر — ۵۰۰ سے زائد کتابیں، لاکھوں قارئین اور اردو فکشن کی نئی روایت۔',
+  },
+];
+
+const values = [
+  {
+    icon: '📚',
+    title: 'معیار',
+    desc: 'ہر کتاب میں پیشہ ورانہ ایڈیٹنگ، درستگی اور اعلیٰ پرنٹنگ معیار کو یقینی بناتے ہیں۔',
+  },
+  {
+    icon: '✍️',
+    title: 'مصنفین کا احترام',
+    desc: 'نئے اور پرانے مصنفین کو مناسب معاوضہ اور مکمل حمایت — ادب کی ترقی ہماری ذمہ داری۔',
+  },
+  {
+    icon: '🌍',
+    title: 'عالمی رابطہ',
+    desc: 'اردو کو دنیا کی عظیم ادبی روایات سے جوڑنا — بہترین تراجم کے ذریعے۔',
+  },
+  {
+    icon: '🤝',
+    title: 'قارئین کی خدمت',
+    desc: 'قاری کی پسند، تبصرے اور رائے ہمارے لیے سب سے اہم — ہر فیصلے میں قارئین پہلے۔',
+  },
+];
+---
+
+<SiteLayout
+  title="ہمارے بارے میں — فکشن ہاؤس"
+  description="فکشن ہاؤس کا سفر، اقدار اور مشن — ۲۰۰۵ سے اردو فکشن کی اشاعت میں پیش رفت۔"
+  currentPage="about"
+>
+  <!-- Page Banner -->
+  <div class="page-banner">
+    <div class="page-banner__inner">
+      <h1 class="page-banner__title">ہمارے بارے میں</h1>
+      <p class="page-banner__desc">
+        فکشن ہاؤس — ۲۰ سال سے اردو فکشن کی دنیا میں انقلاب برپا کیے ہوئے
+      </p>
+    </div>
+  </div>
+
+  <!-- About Lead -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:800px; margin-inline:auto;">
+        <p class="about-lead">
+          فکشن ہاؤس ۲۰۰۵ میں لاہور کے دل — اردو بازار — میں قائم ہوا۔ ہمارا ارادہ تھا کہ اردو کے عام قارئین کو معیاری، دلچسپ اور جدید فکشن فراہم کیا جائے۔
+        </p>
+        <p style="color:#cccccc; line-height:2; margin-block-end:1.5rem;">
+          آج دو دہائیوں بعد فکشن ہاؤس پاکستان کا سرکردہ پاپولر فکشن پبلشر بن چکا ہے۔ ہم نے نمرہ احمد، فرحت اشتیاق، عمیرہ احمد اور ہاشم ندیم جیسے عصری مصنفین کے ساتھ ساتھ ڈین براؤن، سڈنی شیلڈن اور جیفری آرچر کے عالمی بیسٹ سیلرز کے معیاری اردو تراجم شائع کیے ہیں۔
+        </p>
+        <p style="color:#cccccc; line-height:2; margin-block-end:0;">
+          ہمارا ماننا ہے کہ اردو فکشن صرف ادبی نہیں بلکہ عوامی ہونا چاہیے — ایسی کہانیاں جو ہر طبقے کے قاری کو اپنی گرفت میں لے لیں اور چھوڑنے نہ دیں۔ تھرلر، رومانس، مسٹری اور تاریخی فکشن — ہم ہر صنف میں بہترین پیش کرتے ہیں۔
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰۰+</span>
+        <span class="stats-strip__label">شائع شدہ کتابیں</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۲۰</span>
+        <span class="stats-strip__label">سال کا تجربہ</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۰۰+</span>
+        <span class="stats-strip__label">اردو تراجم</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۵۰+</span>
+        <span class="stats-strip__label">مصنفین</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Values -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">ہماری اقدار</span>
+        <h2 class="section-heading__title">جن اصولوں پر ہم قائم ہیں</h2>
+      </div>
+      <div class="values-grid">
+        {values.map(v => (
+          <div class="value-card">
+            <span class="value-card__icon">{v.icon}</span>
+            <div class="value-card__title">{v.title}</div>
+            <p class="value-card__desc">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">ہمارا سفر</span>
+        <h2 class="section-heading__title">بیس سال کے سنگ میل</h2>
+        <p class="section-heading__desc">
+          ۲۰۰۵ سے آج تک — ہر سال ایک نئی کامیابی، ہر کتاب ایک نئی داستان
+        </p>
+      </div>
+      <div class="milestones">
+        {milestones.map(m => (
+          <div class="milestone-card">
+            <div class="milestone-card__year">{m.year}</div>
+            <div class="milestone-card__title">{m.title}</div>
+            <p class="milestone-card__desc">{m.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission CTA -->
+  <div class="promo-banner">
+    <div class="container">
+      <h2 class="promo-banner__title">ہمارا مشن جاری ہے</h2>
+      <p class="promo-banner__desc">
+        نئے مصنفین، نئی کہانیاں اور نئے قارئین — فکشن ہاؤس ہمیشہ آگے بڑھتا رہے گا
+      </p>
+      <a
+        href={`${base}catalog/`}
+        class="btn"
+        style="background:#0a0a0a; color:#f5c518; border-color:#0a0a0a;"
+      >
+        ہماری کتابیں دیکھیں
+      </a>
+    </div>
+  </div>
+</SiteLayout>

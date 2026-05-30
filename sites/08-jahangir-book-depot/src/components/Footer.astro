@@ -1,0 +1,73 @@
+---
+/**
+ * Footer.astro — Shared RTL footer
+ *
+ * Props:
+ *   siteName    : Publisher name
+ *   foundedYear : Year publisher was established (placeholder)
+ *   address     : Address string
+ *   phone       : Phone number (placeholder)
+ *   email       : Email address (placeholder)
+ */
+interface Props {
+  siteName: string;
+  foundedYear?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+}
+
+const {
+  siteName,
+  foundedYear = 'xxx',
+  address = 'اردو بازار، لاہور، پاکستان',
+  phone = 'xxx-xxxxxxx',
+  email = 'info@example.pk',
+} = Astro.props;
+
+const currentYear = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <!-- Column 1: Publisher info -->
+    <div class="site-footer__col">
+      <h3 class="site-footer__name">{siteName}</h3>
+      <p class="site-footer__tagline">معیاری اردو ادب کی اشاعت</p>
+      <p class="site-footer__since">سنہ تاسیس: {foundedYear}</p>
+    </div>
+
+    <!-- Column 2: Quick links -->
+    <div class="site-footer__col">
+      <h4 class="site-footer__heading">فوری روابط</h4>
+      <ul class="site-footer__links" role="list">
+        <li><a href={`${base}`}>صفحہ اول</a></li>
+        <li><a href={`${base}about/`}>ہمارے بارے میں</a></li>
+        <li><a href={`${base}catalog/`}>ہماری کتابیں</a></li>
+        <li><a href={`${base}contact/`}>رابطہ کریں</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact info -->
+    <div class="site-footer__col">
+      <h4 class="site-footer__heading">رابطہ</h4>
+      <address class="site-footer__address">
+        <p>{address}</p>
+        <p>
+          <a href={`tel:${phone}`}>{phone}</a>
+        </p>
+        <p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      </address>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="site-footer__bottom">
+    <p>
+      &copy; {currentYear} {siteName}۔ جملہ حقوق محفوظ ہیں۔
+    </p>
+  </div>
+</footer>

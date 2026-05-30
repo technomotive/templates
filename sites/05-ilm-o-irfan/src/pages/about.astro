@@ -1,0 +1,144 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const milestones = [
+  {
+    year: '۱۹۷۲ء',
+    event: 'علم و عرفان پبلشرز کی بنیاد اردو بازار لاہور میں رکھی گئی — دینی و علمی کتابوں کی اشاعت کا آغاز',
+  },
+  {
+    year: '۱۹۷۸ء',
+    event: 'تفسیر القرآن کے اردو تراجم کا خصوصی سلسلہ شروع ہوا — تفسیر ابن کثیر کی پہلی اردو اشاعت',
+  },
+  {
+    year: '۱۹۸۵ء',
+    event: 'احادیثِ نبوی کے معتبر مجموعوں کے اردو تراجم کا آغاز — ریاض الصالحین اور بخاری شریف',
+  },
+  {
+    year: '۱۹۹۲ء',
+    event: 'اسلامی تاریخ کا خصوصی شعبہ قائم ہوا — تاریخ الطبری، البدایہ والنہایہ کے اردو تراجم',
+  },
+  {
+    year: '۲۰۰۰ء',
+    event: 'تصوف و سلوک کی کتابوں کا نیا شعبہ — رومی، غزالی اور ابن عربی کے اردو ترجمے',
+  },
+  {
+    year: '۲۰۰۸ء',
+    event: 'فقہ و شریعت کا وسیع ذخیرہ مکمل ہوا — تمام مسالکِ فقہ کی کتابیں دستیاب',
+  },
+  {
+    year: '۲۰۱۵ء',
+    event: 'ڈیجیٹل کیٹالاگ اور پاکستان بھر میں ڈاک کی سہولت — مدارس کے لیے خصوصی اسکیم',
+  },
+  {
+    year: '۲۰۲۴ء',
+    event: 'پانچ سو سے زائد اسلامی عنوانات — نئی ویب سائٹ اور آن لائن آرڈر کی سہولت',
+  },
+];
+---
+
+<SiteLayout
+  title="ہمارے بارے میں"
+  currentPage="about"
+  description="علم و عرفان پبلشرز — اردو بازار لاہور میں ۱۹۷۲ء سے دینی و علمی کتابوں کی اشاعت"
+>
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہمارے بارے میں</h1>
+    <p>نصف صدی کا علمی و دینی سفر — ۱۹۷۲ء سے اب تک</p>
+  </div>
+
+  <!-- ── Main Content ───────────────────────────────── -->
+  <div class="about-content">
+
+    <!-- Publisher image / logo slot -->
+    <div style="text-align:center; margin-bottom:2.5rem;">
+      <img
+        src={`${base}images/team/founder.jpg`}
+        alt="بانیٔ علم و عرفان پبلشرز"
+        onerror={`this.onerror=null;this.src='${base}placeholder.svg'`}
+        class="founder-img-slot"
+        width="200"
+        height="200"
+        loading="lazy"
+      />
+      <p style="color:var(--color-text-muted); font-size:0.9rem;">بانیٔ علم و عرفان پبلشرز — اردو بازار لاہور</p>
+    </div>
+
+    <!-- Quranic verse -->
+    <div class="arabic-quote">
+      <p class="arabic-quote__text">
+        يَرْفَعِ اللّٰهُ الَّذِيْنَ اٰمَنُوْا مِنْكُمْ وَالَّذِيْنَ اُوْتُوا الْعِلْمَ دَرَجٰتٍ
+      </p>
+      <p class="arabic-quote__ref">سورۃ المجادلہ — آیت ۱۱</p>
+    </div>
+
+    <h2>ہماری کہانی</h2>
+    <p>
+      علم و عرفان پبلشرز کا آغاز ۱۹۷۲ء میں اردو بازار لاہور میں ہوا۔ بانیٔ ادارہ کا
+      خواب تھا کہ عربی و فارسی زبان میں موجود اسلامی علوم کا خزانہ اردو قارئین تک
+      پہنچایا جائے۔ اس مقصد کے لیے انہوں نے مستند علماء کی ٹیم تشکیل دی جو عربی
+      متون کے درست اور رواں اردو تراجم تیار کرتی تھی۔
+    </p>
+
+    <p>
+      پچاس سال سے زائد کے اس سفر میں علم و عرفان پبلشرز نے تفسیر القرآن، احادیثِ
+      نبوی، سیرت طیبہ، اسلامی تاریخ، فقہ و شریعت اور تصوف و سلوک — ہر شعبے میں
+      مستند و معیاری کتابیں شائع کی ہیں۔ آج یہ ادارہ پاکستان کے علمی و دینی حلقوں
+      میں ایک معتبر نام ہے۔
+    </p>
+
+    <h2>ہمارا مشن</h2>
+    <p>
+      ہمارا مقصد اسلامی علوم کو عام قارئین تک آسان اردو میں پہنچانا ہے۔ ہم یقین
+      رکھتے ہیں کہ دین کا علم ہر مسلمان کا حق ہے — خواہ وہ عالمِ دین ہو یا ایک
+      عام شہری۔ اسی لیے ہمارے تراجم میں سادگی اور وضاحت کو ترجیح دی جاتی ہے۔
+    </p>
+
+    <h2>ہماری خصوصیت</h2>
+    <p>
+      علم و عرفان پبلشرز کی امتیازی خصوصیت یہ ہے کہ ہم کوئی بھی ترجمہ شائع کرنے سے
+      پہلے اسے مستند علماء کرام سے تصحیح کراتے ہیں۔ ہمارے تراجم میں عربی عبارت
+      اور اردو ترجمہ ساتھ ساتھ دیا جاتا ہے تاکہ اہلِ علم بھی استفادہ کر سکیں۔
+      حواشی، تعلیقات اور فہرستِ موضوعات ہماری کتابوں کی مزید خصوصیت ہے۔
+    </p>
+
+    <h2>ہمارا سفر</h2>
+    <div class="timeline">
+      {milestones.map(m => (
+        <div class="timeline__item">
+          <div class="timeline__year">{m.year}</div>
+          <div class="timeline__event">{m.event}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Subject areas -->
+    <h2>ہمارے موضوعات</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 2rem;">
+      <span class="category-badge">تفسیر القرآن</span>
+      <span class="category-badge">احادیثِ نبوی</span>
+      <span class="category-badge">سیرت النبی ﷺ</span>
+      <span class="category-badge">اسلامی تاریخ</span>
+      <span class="category-badge">فقہ حنفی</span>
+      <span class="category-badge">فقہ شافعی</span>
+      <span class="category-badge">عقیدہ و کلام</span>
+      <span class="category-badge">تصوف و سلوک</span>
+      <span class="category-badge">اردو تراجم</span>
+      <span class="category-badge">دینی تعلیم</span>
+      <span class="category-badge">اسلامی فلسفہ</span>
+      <span class="category-badge">بچوں کی دینی کتابیں</span>
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:3rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href={`${base}catalog/`} class="btn-primary">ہماری کتابیں دیکھیں</a>
+      <a href={`${base}contact/`} class="btn-secondary">رابطہ کریں</a>
+    </div>
+
+  </div>
+
+</SiteLayout>

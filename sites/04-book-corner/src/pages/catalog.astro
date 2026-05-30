@@ -1,0 +1,151 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const books = [
+  {
+    src: `${OL}/9358664-L.jpg`,
+    title: 'عمران خان — میری کہانی',
+    author: 'عمران خان',
+    blurb: 'پاکستان کے سابق وزیرِ اعظم کی سوانح عمری — کرکٹ سے سیاست تک کا سفر',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/13512099-L.jpg`,
+    title: 'میں ملالہ ہوں',
+    author: 'ملالہ یوسف زئی',
+    blurb: 'نوبل انعام یافتہ کی متاثر کن کہانی — تعلیم کی راہ میں قربانی',
+    badge: 'نئی آمد',
+  },
+  {
+    src: `${OL}/9255229-L.jpg`,
+    title: 'اٹامک ہیبٹس',
+    author: 'جیمز کلیئر',
+    blurb: 'چھوٹی چھوٹی عادتوں سے بڑی کامیابی — اردو ترجمہ',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/6515527-L.jpg`,
+    title: 'سات عادتیں',
+    author: 'اسٹیفن کووے',
+    blurb: 'انتہائی کامیاب لوگوں کی سات عادتیں — اردو ترجمہ',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/11279169-L.jpg`,
+    title: 'چیف مارشل لا ایڈمنسٹریٹر',
+    author: 'پرویز مشرف',
+    blurb: 'پاکستان کے سابق صدر کی یادداشتیں — آگ کی لکیر',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/12797151-L.jpg`,
+    title: 'سوچو اور امیر بنو',
+    author: 'نپولین ہل',
+    blurb: 'خوابوں کو حقیقت بنانے کا راز — کلاسک خود ترقیاتی کتاب — اردو ترجمہ',
+    badge: 'کلاسک',
+  },
+  {
+    src: `${OL}/10872519-L.jpg`,
+    title: 'خوشی کا سبق',
+    author: 'دلائی لامہ',
+    blurb: 'زندگی میں خوشی کیسے ڈھونڈیں — اردو ترجمہ',
+    badge: 'نئی آمد',
+  },
+  {
+    src: `${OL}/11547405-L.jpg`,
+    title: 'دی الکیمسٹ',
+    author: 'پاؤلو کوئیلو',
+    blurb: 'خوابوں کی تلاش میں ایک نوجوان چرواہے کا سفر — اردو ترجمہ',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/13678893-L.jpg`,
+    title: 'پاکستان کی سیاسی تاریخ',
+    author: 'حسن عسکری رضوی',
+    blurb: 'پاکستان کی سیاست کا گہرا تجزیہ — موجودہ حالات کے تناظر میں',
+    badge: '',
+  },
+  {
+    src: `${OL}/568646-L.jpg`,
+    title: 'مائنڈ سیٹ',
+    author: 'کیرول ایس ڈویک',
+    blurb: 'کامیابی کی نفسیات — ترقی پسند ذہنیت کی طاقت — اردو ترجمہ',
+    badge: 'نئی آمد',
+  },
+  {
+    src: `${OL}/10355209-L.jpg`,
+    title: 'خاک اور خون',
+    author: 'نسیم حجازی',
+    blurb: 'پاکستانی تاریخی ناول کا شاہکار — قیامِ پاکستان کا پس منظر',
+    badge: 'کلاسک',
+  },
+  {
+    src: `${OL}/12527882-L.jpg`,
+    title: 'ہم سفر',
+    author: 'عمیرہ احمد',
+    blurb: 'جدید اردو ناول — محبت، ایمان اور اقدار کا خوبصورت سفر',
+    badge: 'مقبول',
+  },
+];
+---
+
+<SiteLayout title="ہماری کتابیں" currentPage="catalog"
+  description="بک کارنر کی مکمل کتابی فہرست — سوانح، خود ترقیاتی، فکشن اور موجودہ حالات">
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہماری کتابیں</h1>
+    <p>تین ہزار سے زائد عنوانات — جدید دور کے قارئین کے لیے</p>
+  </div>
+
+  <!-- ── Category Filter Bar ────────────────────────── -->
+  <div style="background:#ffffff; border-bottom:1px solid var(--color-border); padding:1rem 1.5rem;">
+    <div style="max-width:1200px; margin:0 auto; text-align:center;">
+      <span class="category-badge" style="background:var(--color-primary);color:#fff;border-color:var(--color-primary);">تمام</span>
+      <span class="category-badge">سوانح عمریاں</span>
+      <span class="category-badge">خود ترقیاتی</span>
+      <span class="category-badge">موجودہ حالات</span>
+      <span class="category-badge">مقبول فکشن</span>
+      <span class="category-badge">یادداشتیں</span>
+    </div>
+  </div>
+
+  <!-- ── Catalog ────────────────────────────────────── -->
+  <section class="section">
+    <div class="catalog-header-bar">
+      <h2 style="font-size:1.25rem; margin:0; color:var(--color-primary);">تمام کتابیں</h2>
+      <span class="catalog-count">{books.length} عنوانات دکھائے جا رہے ہیں</span>
+    </div>
+
+    <div class="book-grid">
+      {books.map(book => (
+        <BookCard
+          src={book.src}
+          title={book.title}
+          author={book.author}
+          blurb={book.blurb}
+          badge={book.badge || undefined}
+        />
+      ))}
+    </div>
+
+    <!-- Info note -->
+    <div style="
+      margin-top:3rem;
+      padding:1.5rem;
+      border:1px dashed var(--color-border);
+      border-radius:8px;
+      text-align:center;
+      color:var(--color-text-muted);
+      font-size:0.875rem;
+      background:var(--color-accent);
+    ">
+      <p>کتابوں کی تصاویر شامل کرنے کے لیے: <code style="background:#fff;padding:0.1rem 0.4rem;border-radius:4px;font-size:0.8rem;">public/images/books/</code> فولڈر میں تصاویر رکھیں</p>
+      <p>نام: <code style="background:#fff;padding:0.1rem 0.4rem;border-radius:4px;font-size:0.8rem;">book-01.jpg</code> تا <code style="background:#fff;padding:0.1rem 0.4rem;border-radius:4px;font-size:0.8rem;">book-12.jpg</code></p>
+    </div>
+  </section>
+
+</SiteLayout>

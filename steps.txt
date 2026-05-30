@@ -1,0 +1,245 @@
+GITHUB PAGES DEPLOYMENT STEPS
+==============================
+Project  : Urdu Bazar Publisher Websites (10 static Astro sites)
+Repo name: templates
+Audience : LLM assistant helping the user deploy this project
+
+The user will provide their GitHub username.
+Wherever you see USERNAME below, replace it with their actual GitHub username.
+
+===============================================================
+STEP 1 — UPDATE THE GITHUB USERNAME IN ALL 10 SITES
+===============================================================
+
+Each site's astro.config.mjs currently has:
+  site: 'https://your-username.github.io',
+
+You must replace "your-username" with the user's actual GitHub username
+in ALL 10 files. Run this single command from the project root:
+
+  sed -i "s/your-username/USERNAME/g" sites/*/astro.config.mjs
+
+Verify it worked:
+  grep "site:" sites/01-sang-e-meel/astro.config.mjs
+  # Should show: site: 'https://USERNAME.github.io',
+
+The base paths are already set correctly for the "templates" repo:
+  sites/01-sang-e-meel   → base: '/templates/01-sang-e-meel'
+  sites/02-ferozsons     → base: '/templates/02-ferozsons'
+  ... (all 10 already use /templates/ — no change needed)
+
+===============================================================
+STEP 2 — DO A FINAL BUILD TO CONFIRM EVERYTHING WORKS
+===============================================================
+
+Run from the project root:
+
+  npm run build:all
+
+You should see "4 page(s) built" printed 10 times (once per site).
+If any site fails, fix it before continuing.
+
+The build outputs to the dist/ folder:
+  dist/
+  ├── index.html               ← root landing page
+  ├── 01-sang-e-meel/
+  ├── 02-ferozsons/
+  └── ... (all 10 site folders)
+
+After the build, also copy the root landing page:
+  cp public-root/index.html dist/index.html
+
+===============================================================
+STEP 3 — INITIALIZE GIT AND MAKE THE FIRST COMMIT
+===============================================================
+
+Run from the project root:
+
+  git init
+  git add .
+  git commit -m "initial commit: 10 Urdu publisher static sites"
+
+If git asks you to set your identity first:
+  git config user.email "you@example.com"
+  git config user.name "Your Name"
+
+===============================================================
+STEP 4 — CONNECT TO THE GITHUB REPOSITORY AND PUSH
+===============================================================
+
+  git remote add origin https://github.com/USERNAME/templates.git
+  git branch -M main
+  git push -u origin main
+
+If the user has SSH keys configured:
+  git remote add origin git@github.com:USERNAME/templates.git
+
+After pushing, the GitHub Action triggers automatically.
+It will build all 10 sites and push the output to a gh-pages branch.
+
+===============================================================
+STEP 5 — WATCH THE GITHUB ACTION RUN
+===============================================================
+
+Go to:
+  https://github.com/USERNAME/templates/actions
+
+You will see a workflow named "Build & Deploy — Urdu Bazar Sites".
+It shows a yellow spinner while running and a green checkmark when done.
+This takes about 3–5 minutes on the first run.
+
+What the Action does automatically:
+  1. Checks out the repo
+  2. Installs Node 20 + runs npm ci (installs all dependencies)
+  3. Builds all 10 Astro sites → outputs to dist/
+  4. Copies public-root/index.html → dist/index.html
+  5. Adds dist/.nojekyll (required so GitHub Pages serves the _astro/ folder)
+  6. Pushes dist/ to the gh-pages branch
+
+===============================================================
+STEP 6 — ENABLE GITHUB PAGES (BROWSER — ONE TIME ONLY)
+===============================================================
+
+Do this in the browser while the Action is running (or after it finishes):
+
+  1. Open: https://github.com/USERNAME/templates
+  2. Click the "Settings" tab
+  3. In the left sidebar click "Pages"
+  4. Under "Build and deployment":
+       Source   → "Deploy from a branch"
+       Branch   → "gh-pages"
+       Folder   → "/ (root)"
+  5. Click "Save"
+
+NOTE: The gh-pages branch is created by the Action (Step 5).
+If it does not appear in the dropdown yet, wait for the Action to finish
+and then refresh the Settings > Pages page.
+
+===============================================================
+STEP 7 — VERIFY THE LIVE SITES
+===============================================================
+
+After the Action completes and GitHub Pages finishes publishing
+(usually 1–2 minutes after the Action), all sites are live at:
+
+  Root landing page (lists all 10 sites):
+    https://USERNAME.github.io/templates/
+
+  Individual publisher sites:
+    https://USERNAME.github.io/templates/01-sang-e-meel/
+    https://USERNAME.github.io/templates/02-ferozsons/
+    https://USERNAME.github.io/templates/03-maktaba-e-daniyal/
+    https://USERNAME.github.io/templates/04-book-corner/
+    https://USERNAME.github.io/templates/05-ilm-o-irfan/
+    https://USERNAME.github.io/templates/06-al-faisal-nashran/
+    https://USERNAME.github.io/templates/07-fiction-house/
+    https://USERNAME.github.io/templates/08-jahangir-book-depot/
+    https://USERNAME.github.io/templates/09-takhleeqat/
+    https://USERNAME.github.io/templates/10-mavra-publishers/
+
+Each site has 4 pages: / (home), /about/, /catalog/, /contact/
+
+===============================================================
+TROUBLESHOOTING
+===============================================================
+
+PROBLEM: Action fails at "npm ci"
+FIX: The package-lock.json may not be committed.
+     Run: git add package-lock.json && git commit -m "add lockfile" && git push
+
+PROBLEM: Action fails with "Resource not accessible by integration"
+FIX: The Action needs permission to push to gh-pages.
+     Go to: Settings → Actions → General → Workflow permissions
+     Select "Read and write permissions" → Save
+     Then re-run the failed Action from the Actions tab.
+
+PROBLEM: All pages return 404
+FIX 1: Check Settings → Pages — source must be "gh-pages" branch / (root).
+FIX 2: Confirm the gh-pages branch exists:
+        https://github.com/USERNAME/templates/tree/gh-pages
+FIX 3: Confirm astro.config.mjs files have the correct USERNAME:
+        grep "site:" sites/01-sang-e-meel/astro.config.mjs
+        Should show: site: 'https://USERNAME.github.io',
+
+PROBLEM: Site loads but CSS/JS is broken (unstyled HTML)
+FIX: The _astro/ folder is blocked by GitHub Pages' Jekyll processor.
+     The .nojekyll file prevents this. Check it exists in gh-pages branch:
+     https://github.com/USERNAME/templates/blob/gh-pages/.nojekyll
+     If missing, the Action will add it on next push. Force a re-run:
+     git commit --allow-empty -m "trigger redeploy" && git push
+
+PROBLEM: Navigation links (/about/, /catalog/, /contact/) give 404
+FIX: The base path in astro.config.mjs is wrong.
+     It must be exactly: base: '/templates/NN-site-name'
+     Check: grep "base:" sites/*/astro.config.mjs
+     All 10 lines must start with /templates/ not /urdu-bazar-sites/ or anything else.
+
+PROBLEM: Book cover images don't show
+FIX: Book covers load from covers.openlibrary.org (a free external CDN).
+     This is expected — no fix needed. If Open Library is temporarily down,
+     the sites automatically show a placeholder book cover SVG instead.
+
+PROBLEM: The gh-pages branch has merge conflicts
+FIX: In .github/workflows/deploy.yml, temporarily change:
+       force_orphan: false
+     to:
+       force_orphan: true
+     Commit and push. After it deploys, change back to false.
+
+===============================================================
+HOW TO UPDATE THE SITES AFTER INITIAL DEPLOYMENT
+===============================================================
+
+Make your changes (edit content, add book covers, update contact info),
+then:
+
+  git add .
+  git commit -m "update: describe what you changed"
+  git push origin main
+
+The GitHub Action runs automatically and redeploys all 10 sites.
+No manual steps needed. Takes about 3–5 minutes.
+
+To add real book cover images for a specific publisher:
+  1. Drop JPEG/PNG files into: sites/NN-name/public/images/books/
+  2. Name them book-01.jpg through book-12.jpg
+  3. Update the src values in src/pages/index.astro and catalog.astro
+     to use local paths instead of Open Library URLs, e.g.:
+       src: 'images/books/book-01.jpg'
+  4. git add . && git commit -m "add covers for NN-name" && git push
+
+To update contact info for a publisher:
+  Edit: sites/NN-name/src/layouts/SiteLayout.astro
+    (change the phone, email, address, foundedYear props on <Footer>)
+  Edit: sites/NN-name/src/pages/contact.astro
+    (update the detailed contact section)
+
+===============================================================
+QUICK REFERENCE — ALL COMMANDS IN ORDER
+===============================================================
+
+  # 1. Set your GitHub username
+  sed -i "s/your-username/YOUR_GITHUB_USERNAME/g" sites/*/astro.config.mjs
+
+  # 2. Verify build still passes
+  npm run build:all
+
+  # 3. Initialize git
+  git init
+  git add .
+  git commit -m "initial commit: 10 Urdu publisher static sites"
+
+  # 4. Push to GitHub
+  git remote add origin https://github.com/YOUR_GITHUB_USERNAME/templates.git
+  git branch -M main
+  git push -u origin main
+
+  # 5. Watch Action: https://github.com/YOUR_GITHUB_USERNAME/templates/actions
+
+  # 6. Enable Pages: Settings → Pages → gh-pages branch → Save
+
+  # 7. Visit: https://YOUR_GITHUB_USERNAME.github.io/templates/
+
+===============================================================
+END OF DEPLOYMENT STEPS
+===============================================================

@@ -1,0 +1,197 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    title: 'شب خون',
+    author: 'احمد فراز',
+    blurb: 'احمد فراز کی نظموں اور غزلوں کا منتخب مجموعہ — محبت، مزاحمت اور حسن کی شاعری۔',
+    badge: 'دیوان',
+    src: `${OL}/13877901-L.jpg`,
+  },
+  {
+    title: 'خوشبو',
+    author: 'پروین شاکر',
+    blurb: 'اردو کی سب سے ممتاز شاعرہ کا پہلا شعری مجموعہ — نسائی احساس اور جمالیاتی اظہار کا شاہکار۔',
+    badge: 'مجموعہ',
+    src: `${OL}/4265120-L.jpg`,
+  },
+  {
+    title: 'لب گویا',
+    author: 'کشور ناہید',
+    blurb: 'کشور ناہید کی نظمیں جو آزادی، سرکشی اور عورت کی آواز کی ترجمان ہیں۔',
+    badge: 'نثر',
+    src: `${OL}/13219009-L.jpg`,
+  },
+  {
+    title: 'بد تمیزی',
+    author: 'فہمیدہ ریاض',
+    blurb: 'فہمیدہ ریاض کی بے باک اور انقلابی نظمیں — اردو نئی شاعری کا سنگ میل۔',
+    badge: 'مجموعہ',
+    src: `${OL}/6388067-L.jpg`,
+  },
+];
+---
+
+<SiteLayout
+  title="تخلیقات — جدید اردو شاعری اور ادب کا ناشر"
+  description="تخلیقات — جدید اردو شاعری، ہم عصر نثر اور نئی اردو تحریر کا اہم ناشر۔ احمد فراز، پروین شاکر، کشور ناہید اور نئے شعرا کی تخلیقات۔"
+  currentPage="home"
+>
+  <!-- ═══ HERO ═══════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">جدید اردو ادب کا معتبر ناشر — سنہ تاسیس: ۲۰۰۵</p>
+      <h1 class="hero__title">تخلیقات</h1>
+      <p class="hero__subtitle">ہم عصر اردو شاعری اور نثر کا مرکز</p>
+
+      <!-- Featured Sher -->
+      <div class="hero__sher">
+        <p class="hero__sher-text">
+          میں نے جو لکھا وہ میرا دل ہے<br />
+          میں نے جو کہا وہ میری روح ہے
+        </p>
+        <p class="hero__sher-attr">— احمد فراز</p>
+      </div>
+
+      <hr class="hero__divider" />
+      <p class="hero__desc">
+        تخلیقات نئے اور قائم شدہ اردو شعرا و ادیبوں کی آواز کو صفحوں پر اتارتا ہے —
+        شاعری کے مجموعے، ادبی رسائل، تجرباتی نثر اور نئی اردو تحریر کا گھر
+      </p>
+      <div class="hero__cta-group">
+        <a href={`${base}catalog/`} class="btn btn--outline">ہماری کتابیں دیکھیں</a>
+        <a href={`${base}about/`} class="btn btn--outline">ہمارے بارے میں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS STRIP ═══════════════════════════ -->
+  <div class="stats-strip">
+    <div class="stats-strip__inner">
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۵۰+</span>
+        <span class="stats-strip__label">شعرا و ادیب شائع ہوئے</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۳۰۰+</span>
+        <span class="stats-strip__label">شعری مجموعے</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۲۰</span>
+        <span class="stats-strip__label">سال کی خدمت</span>
+      </div>
+      <div class="stats-strip__item">
+        <span class="stats-strip__number">۱۲</span>
+        <span class="stats-strip__label">ادبی انعامات</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURED BOOKS ════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">منتخب شاہکار</span>
+        <h2 class="section-heading__title">نمایاں تخلیقات</h2>
+        <p class="section-heading__desc">
+          ہمارے سب سے اہم اور مقبول شعری و ادبی مجموعے
+        </p>
+      </div>
+      <div class="books-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge}
+            src={book.src}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-block-start:2.5rem;">
+        <a href={`${base}catalog/`} class="btn btn--gradient">تمام کتابیں دیکھیں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GENRES ════════════════════════════════ -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">ادبی اصناف</span>
+        <h2 class="section-heading__title">ہم کیا شائع کرتے ہیں</h2>
+        <p class="section-heading__desc">
+          جدید اردو ادب کی تمام اصناف ہمارے دائرہ اشاعت میں شامل ہیں
+        </p>
+      </div>
+      <div class="subject-tags">
+        <span class="subject-tag">ہم عصر غزل</span>
+        <span class="subject-tag">جدید نظم</span>
+        <span class="subject-tag">آزاد نظم</span>
+        <span class="subject-tag">نثری نظم</span>
+        <span class="subject-tag">افسانہ</span>
+        <span class="subject-tag">ناول</span>
+        <span class="subject-tag">تجرباتی نثر</span>
+        <span class="subject-tag">ادبی رسالہ</span>
+        <span class="subject-tag">تنقید</span>
+        <span class="subject-tag">خودنوشت</span>
+        <span class="subject-tag">نئی تحریر</span>
+        <span class="subject-tag">ترجمہ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY TAKHLEEQAT ════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-heading__label">تخلیقات کا امتیاز</span>
+        <h2 class="section-heading__title">نئی آوازوں کا گھر</h2>
+        <p class="section-heading__desc">
+          ہم صرف کتابیں نہیں چھاپتے — ہم ادب کی روح کو زندہ رکھتے ہیں
+        </p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem;">
+        <div class="value-card">
+          <span class="value-card__icon">✒️</span>
+          <div class="value-card__title">نئے قلم کار</div>
+          <p class="value-card__desc">نوجوان اور ابھرتے ہوئے شعرا و ادیبوں کو پلیٹ فارم فراہم کرنا ہمارا مشن ہے۔</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">📜</span>
+          <div class="value-card__title">ادبی معیار</div>
+          <p class="value-card__desc">ہر شائع ہونے والی کتاب ادبی کمیٹی کے معائنے سے گزرتی ہے — معیار سے کوئی سمجھوتہ نہیں۔</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">🎨</span>
+          <div class="value-card__title">فنکارانہ ڈیزائن</div>
+          <p class="value-card__desc">ہماری کتابوں کا سرورق اور طباعت فنی معیار کی عکاسی کرتی ہے — کتاب بھی آرٹ ہے۔</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">🌐</span>
+          <div class="value-card__title">عالمی رسائی</div>
+          <p class="value-card__desc">پاکستان، بھارت، برطانیہ اور امریکا میں موجود اردو قارئین تک ہماری کتابیں پہنچتی ہیں۔</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA BANNER ════════════════════════════ -->
+  <div class="promo-banner">
+    <div class="container">
+      <h2 class="promo-banner__title">آپ کا قلم، ہماری آواز</h2>
+      <p class="promo-banner__desc">
+        کیا آپ اردو شاعر یا ادیب ہیں اور اپنی تخلیقات شائع کروانا چاہتے ہیں؟
+        تخلیقات آپ کا منتظر ہے
+      </p>
+      <a href={`${base}contact/`} class="btn btn--purple">
+        ابھی رابطہ کریں
+      </a>
+    </div>
+  </div>
+</SiteLayout>

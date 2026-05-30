@@ -1,0 +1,214 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const featuredBooks = [
+  {
+    src: `${OL}/13164927-L.jpg`,
+    title: 'تفسیر ابن کثیر — اردو',
+    author: 'امام ابن کثیر — مترجم: محمد جوناگڑھی',
+    blurb: 'قرآن کریم کی مشہور و معروف تفسیر کا مکمل اردو ترجمہ — دس جلدوں میں',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/15182568-L.jpg`,
+    title: 'ریاض الصالحین — اردو',
+    author: 'امام نووی — اردو ترجمہ',
+    blurb: 'احادیثِ نبوی کا شاندار مجموعہ — روزمرہ زندگی کی رہنمائی',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/117973-L.jpg`,
+    title: 'سیرت ابن ہشام — اردو',
+    author: 'ابن ہشام — اردو ترجمہ',
+    blurb: 'حضور نبی کریم ﷺ کی سیرت طیبہ کا مستند اور مکمل بیان',
+    badge: 'نئی اشاعت',
+  },
+  {
+    src: `${OL}/2103028-L.jpg`,
+    title: 'فقہ الاسلامی و ادلتہ',
+    author: 'ڈاکٹر وہبہ زحیلی — اردو ترجمہ',
+    blurb: 'اسلامی فقہ کا جامع انسائیکلوپیڈیا — تمام مسالک کی روشنی میں',
+    badge: 'علمی خزانہ',
+  },
+];
+---
+
+<SiteLayout title="صفحہ اول" currentPage="home">
+
+  <!-- ── Hero ──────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__inner">
+      <!-- Arabic Bismillah -->
+      <span class="hero__bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+
+      <span class="hero__tag">اردو بازار لاہور — قائم ۱۹۷۲ء</span>
+      <h1 class="hero__title">علم و عرفان پبلشرز</h1>
+      <p class="hero__tagline">
+        دینی و علمی کتابوں کا مرکز — تفسیر، حدیث، سیرت، فقہ اور تصوف
+      </p>
+
+      <div class="gold-divider">
+        <span class="gold-divider__symbol">✦</span>
+      </div>
+
+      <a href={`${base}catalog/`} class="hero__cta">ہماری کتابیں دیکھیں</a>
+    </div>
+  </section>
+
+  <!-- ── Category Badges ────────────────────────────────── -->
+  <div style="background:#ffffff; padding:1.5rem 1.5rem 0; border-bottom:1px solid var(--color-border);">
+    <div style="max-width:1200px; margin:0 auto; text-align:center; padding-bottom:1.25rem;">
+      <a href={`${base}catalog/`} class="category-badge">تفسیر القرآن</a>
+      <a href={`${base}catalog/`} class="category-badge">احادیثِ نبوی</a>
+      <a href={`${base}catalog/`} class="category-badge">سیرت النبی ﷺ</a>
+      <a href={`${base}catalog/`} class="category-badge">اسلامی تاریخ</a>
+      <a href={`${base}catalog/`} class="category-badge">فقہ و شریعت</a>
+      <a href={`${base}catalog/`} class="category-badge">تصوف و سلوک</a>
+      <a href={`${base}catalog/`} class="category-badge">عقیدہ و کلام</a>
+    </div>
+  </div>
+
+  <!-- ── Featured Books ─────────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">نمایاں اشاعتیں</h2>
+      <p class="section__subheading">ہماری سب سے اہم اور مقبول علمی و دینی کتابیں</p>
+      <div class="book-grid">
+        {featuredBooks.map(book => (
+          <BookCard
+            src={book.src}
+            title={book.title}
+            author={book.author}
+            blurb={book.blurb}
+            badge={book.badge || undefined}
+          />
+        ))}
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href={`${base}catalog/`} class="btn-primary">پوری فہرست دیکھیں</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Quranic Quote ───────────────────────────────────── -->
+  <section class="section" style="padding-top:2rem; padding-bottom:2rem;">
+    <div class="arabic-quote" style="max-width:700px; margin:0 auto;">
+      <p class="arabic-quote__text">
+        اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ خَلَقَ
+      </p>
+      <p class="arabic-quote__ref">سورۃ العلق — آیت ۱</p>
+    </div>
+  </section>
+
+  <!-- ── Services / Features ────────────────────────────── -->
+  <div class="section-alt">
+    <section class="section">
+      <h2 class="section__heading">ہماری خصوصیات</h2>
+      <p class="section__subheading">علم و عرفان پبلشرز کیوں؟</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:2rem;">
+        <div class="feature-card">
+          <div class="feature-card__icon">📖</div>
+          <div class="feature-card__title">مستند ترجمے</div>
+          <p class="feature-card__text">عربی و فارسی کتب کے اعلیٰ معیار کے اردو تراجم — علماء کی نگرانی میں</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">🕌</div>
+          <div class="feature-card__title">دینی خزینہ</div>
+          <p class="feature-card__text">تفسیر، حدیث، سیرت، فقہ اور تصوف میں ہزاروں عنوانات کا ذخیرہ</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">🎓</div>
+          <div class="feature-card__title">اہلِ علم کا اعتماد</div>
+          <p class="feature-card__text">پچاس سال سے علماء، مدارس اور جامعات کی پسندیدہ اشاعتی ادارہ</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">✉️</div>
+          <div class="feature-card__title">ملک بھر ترسیل</div>
+          <p class="feature-card__text">پاکستان کے ہر کونے میں کتابیں بھیجنے کی سہولت — مدارس کے لیے خصوصی رعایت</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── About Teaser ───────────────────────────────────── -->
+  <section class="section">
+    <div class="about-teaser">
+      <div class="about-teaser__text">
+        <h2>علم و عرفان پبلشرز کے بارے میں</h2>
+        <p>
+          علم و عرفان پبلشرز ۱۹۷۲ء میں اردو بازار لاہور میں قائم ہوئی۔ نصف صدی سے
+          زائد عرصے میں یہ ادارہ دینی و علمی کتابوں کی اشاعت میں ایک معتبر نام بن
+          چکا ہے۔
+        </p>
+        <p>
+          تفسیر القرآن، احادیثِ نبوی کے مجموعے، سیرت النبی ﷺ، اسلامی تاریخ، فقہ و
+          شریعت اور تصوف و سلوک — ہر موضوع پر مستند کتابیں ہمارا امتیاز ہیں۔
+        </p>
+        <a href={`${base}about/`} class="about-teaser__link">مزید جانیں</a>
+      </div>
+      <div class="about-teaser__visual">
+        <!-- Islamic geometric decorative SVG -->
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer frame with gold border -->
+          <rect x="8" y="8" width="244" height="244" rx="10" stroke="#c8a96e" stroke-width="2" opacity="0.6"/>
+          <rect x="18" y="18" width="224" height="224" rx="6" fill="#d4edda" opacity="0.5"/>
+          <!-- Inner diamond / Islamic geometric pattern -->
+          <polygon points="130,30 220,130 130,230 40,130" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.5"/>
+          <polygon points="130,55 195,130 130,205 65,130" fill="none" stroke="#1a5c2e" stroke-width="1" opacity="0.4"/>
+          <!-- Central star-like shape -->
+          <circle cx="130" cy="130" r="28" fill="#1a5c2e" opacity="0.15"/>
+          <circle cx="130" cy="130" r="18" fill="#c8a96e" opacity="0.25"/>
+          <circle cx="130" cy="130" r="9"  fill="#1a5c2e" opacity="0.5"/>
+          <!-- Corner ornaments -->
+          <circle cx="40"  cy="40"  r="5" fill="#c8a96e" opacity="0.6"/>
+          <circle cx="220" cy="40"  r="5" fill="#c8a96e" opacity="0.6"/>
+          <circle cx="220" cy="220" r="5" fill="#c8a96e" opacity="0.6"/>
+          <circle cx="40"  cy="220" r="5" fill="#c8a96e" opacity="0.6"/>
+          <!-- Cross lines creating Islamic lattice -->
+          <line x1="130" y1="30"  x2="130" y2="230" stroke="#c8a96e" stroke-width="0.75" opacity="0.3"/>
+          <line x1="30"  y1="130" x2="230" y2="130" stroke="#c8a96e" stroke-width="0.75" opacity="0.3"/>
+          <!-- Diagonal lines -->
+          <line x1="58"  y1="58"  x2="202" y2="202" stroke="#1a5c2e" stroke-width="0.75" opacity="0.25"/>
+          <line x1="202" y1="58"  x2="58"  y2="202" stroke="#1a5c2e" stroke-width="0.75" opacity="0.25"/>
+          <!-- Book icon at center -->
+          <rect x="112" y="118" width="36" height="24" rx="2" fill="#1a5c2e" opacity="0.6"/>
+          <line x1="130" y1="118" x2="130" y2="142" stroke="#c8a96e" stroke-width="1" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Banner ───────────────────────────────────── -->
+  <div class="stats-banner">
+    <div class="stats-banner__inner">
+      <div>
+        <div class="stats-banner__number">۵۰+</div>
+        <div class="stats-banner__label">سال کا تجربہ</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۵۰۰+</div>
+        <div class="stats-banner__label">اسلامی عنوانات</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۱۰۰+</div>
+        <div class="stats-banner__label">علماء کی تصانیف</div>
+      </div>
+      <div>
+        <div class="stats-banner__number">۱۰۰۰+</div>
+        <div class="stats-banner__label">مدارس و جامعات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Newsletter / CTA ───────────────────────────────── -->
+  <section class="section" style="text-align:center;">
+    <h2 class="section__heading">نئی اشاعتوں کی اطلاع پائیں</h2>
+    <p class="section__subheading">ہر ماہ نئی دینی و علمی کتابوں کی فہرست اپنے پتے پر پائیں</p>
+    <a href={`${base}contact/`} class="btn-secondary">ہم سے رابطہ کریں</a>
+  </section>
+
+</SiteLayout>

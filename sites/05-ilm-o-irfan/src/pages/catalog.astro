@@ -1,0 +1,161 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BookCard from '../components/BookCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const OL = 'https://covers.openlibrary.org/b/id';
+
+const allBooks = [
+  {
+    src: `${OL}/13164927-L.jpg`,
+    title: 'تفسیر ابن کثیر — اردو',
+    author: 'امام ابن کثیر — مترجم: محمد جوناگڑھی',
+    blurb: 'قرآن کریم کی سب سے مشہور تفسیر کا مکمل اردو ترجمہ — دس جلدوں میں',
+    badge: 'بہترین فروش',
+  },
+  {
+    src: `${OL}/15182568-L.jpg`,
+    title: 'ریاض الصالحین',
+    author: 'امام نووی — اردو ترجمہ',
+    blurb: 'احادیثِ نبوی ﷺ کا جامع مجموعہ — صالح زندگی کی رہنمائی',
+    badge: 'مقبول',
+  },
+  {
+    src: `${OL}/117973-L.jpg`,
+    title: 'سیرت ابن ہشام — اردو',
+    author: 'ابن ہشام — اردو ترجمہ',
+    blurb: 'حضور نبی کریم ﷺ کی سیرت طیبہ کا مستند ترین بیان',
+    badge: 'نئی اشاعت',
+  },
+  {
+    src: `${OL}/2103028-L.jpg`,
+    title: 'فقہ الاسلامی و ادلتہ',
+    author: 'ڈاکٹر وہبہ زحیلی — اردو ترجمہ',
+    blurb: 'اسلامی فقہ کا جامع انسائیکلوپیڈیا — تمام مسالک کی روشنی میں',
+    badge: 'علمی خزانہ',
+  },
+  {
+    src: `${OL}/13877901-L.jpg`,
+    title: 'تاریخ الاسلام',
+    author: 'امام ذہبی — اردو ترجمہ',
+    blurb: 'اسلامی تاریخ کا وسیع و جامع احاطہ — پہلی صدی ہجری سے آٹھویں صدی تک',
+    badge: 'تاریخی',
+  },
+  {
+    src: `${OL}/4265120-L.jpg`,
+    title: 'احیاء علوم الدین — اردو',
+    author: 'امام غزالی — اردو ترجمہ',
+    blurb: 'تصوف و اخلاق کی بے مثال کتاب — دینی زندگی کا لازمی رہنما',
+    badge: 'کلاسک',
+  },
+  {
+    src: `${OL}/10767091-L.jpg`,
+    title: 'مثنوی معنوی — اردو ترجمہ',
+    author: 'مولانا جلال الدین رومی — اردو ترجمہ',
+    blurb: 'روحانیت و عشقِ الٰہی کی عظیم فارسی مثنوی کا اردو ترجمہ',
+    badge: 'روحانی',
+  },
+  {
+    src: `${OL}/1130518-L.jpg`,
+    title: 'البدایہ والنہایہ — اردو',
+    author: 'امام ابن کثیر — اردو ترجمہ',
+    blurb: 'آغازِ کائنات سے لے کر چودھویں صدی تک کی اسلامی تاریخ',
+    badge: 'تاریخی',
+  },
+  {
+    src: `${OL}/568646-L.jpg`,
+    title: 'صحیح البخاری — اردو',
+    author: 'امام بخاری — اردو ترجمہ',
+    blurb: 'احادیثِ نبوی کا سب سے معتبر مجموعہ — مکمل اردو ترجمہ و تشریح',
+    badge: 'معتبر',
+  },
+  {
+    src: `${OL}/10355209-L.jpg`,
+    title: 'عقیدہ الطحاویہ — شرح',
+    author: 'امام طحاوی — شرح و ترجمہ',
+    blurb: 'اہلِ سنت کے عقائد کا جامع بیان — مستند علمی شرح کے ساتھ',
+    badge: 'عقیدہ',
+  },
+  {
+    src: `${OL}/12527882-L.jpg`,
+    title: 'کشف المحجوب — اردو',
+    author: 'حضرت داتا گنج بخش — اردو ترجمہ',
+    blurb: 'تصوف کی سب سے پہلی اردو کتاب — روحانی راستے کا مکمل بیان',
+    badge: 'تصوف',
+  },
+  {
+    src: `${OL}/598295-L.jpg`,
+    title: 'السیرۃ النبویہ',
+    author: 'ڈاکٹر علی محمد صلابی — اردو ترجمہ',
+    blurb: 'جدید تحقیق کی روشنی میں سیرتِ نبوی کا علمی و تحقیقی جائزہ',
+    badge: 'جدید تحقیق',
+  },
+];
+---
+
+<SiteLayout
+  title="ہماری کتابیں"
+  currentPage="catalog"
+  description="علم و عرفان پبلشرز کی مکمل کتب فہرست — تفسیر، حدیث، سیرت، فقہ، تصوف اور اسلامی تاریخ"
+>
+
+  <!-- ── Page Header ─────────────────────────────────── -->
+  <div class="page-header">
+    <h1>ہماری کتابیں</h1>
+    <p>اسلامی علوم کی مستند اشاعتیں — ہر موضوع پر بہترین انتخاب</p>
+  </div>
+
+  <!-- ── Catalog Section ────────────────────────────── -->
+  <section class="section">
+
+    <div class="catalog-header-bar">
+      <h2 style="font-size:1.25rem; margin:0; color:var(--color-primary);">مکمل کتب فہرست</h2>
+      <span class="catalog-count">کل کتابیں: ۱۲</span>
+    </div>
+
+    <!-- Category filter badges (decorative / navigational) -->
+    <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:2rem;">
+      <span class="category-badge">تمام کتابیں</span>
+      <span class="category-badge">تفسیر القرآن</span>
+      <span class="category-badge">احادیثِ نبوی</span>
+      <span class="category-badge">سیرت النبی ﷺ</span>
+      <span class="category-badge">اسلامی تاریخ</span>
+      <span class="category-badge">فقہ و شریعت</span>
+      <span class="category-badge">تصوف و سلوک</span>
+      <span class="category-badge">عقیدہ و کلام</span>
+    </div>
+
+    <!-- Books grid -->
+    <div class="book-grid">
+      {allBooks.map(book => (
+        <BookCard
+          src={book.src}
+          title={book.title}
+          author={book.author}
+          blurb={book.blurb}
+          badge={book.badge || undefined}
+        />
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid var(--color-border);">
+      <p style="color:var(--color-text-muted); margin-bottom:1rem;">
+        مزید عنوانات کے لیے ہم سے رابطہ کریں
+      </p>
+      <a href={`${base}contact/`} class="btn-primary">آرڈر کریں یا پوچھ گچھ کریں</a>
+    </div>
+
+  </section>
+
+  <!-- ── Hadith Quote Banner ────────────────────────── -->
+  <div style="background:var(--color-accent); padding:2.5rem 1.5rem;">
+    <div class="arabic-quote" style="max-width:700px; margin:0 auto;">
+      <p class="arabic-quote__text">
+        مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ
+      </p>
+      <p class="arabic-quote__ref">صحیح مسلم — حدیث نمبر ۲۶۹۹</p>
+    </div>
+  </div>
+
+</SiteLayout>
